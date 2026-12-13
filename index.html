@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пифагор теоремасы — Интерактивті мини-оқулық</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 12px;
+    }
+
+    .ebook-container {
+      width: 100%;
+      max-width: 920px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 660px;
+    }
+
+    /* Header & Progress */
+    .ebook-header {
+      background: var(--secondary);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ebook-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .page-indicator {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: #334155;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 16.66%;
+      transition: width 0.35s ease;
+    }
+
+    /* Page Dots */
+    .page-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: scale(1.08);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      padding: 26px 32px;
+      flex: 1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    /* Cards & Boxes */
+    .hero-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-left: 5px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .formula-box {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+
+    .formula-box span {
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Video Embed */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 48%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      min-height: 290px;
+    }
+
+    .slider-group {
+      margin-bottom: 14px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .preset-btn {
+      background: #fff;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .triple-banner {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .triple-banner.show {
+      display: block;
+    }
+
+    .calc-readout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.96rem;
+    }
+
+    /* Step-by-step progressive reveal */
+    .step-list {
+      list-style: none;
+      margin: 10px 0 14px;
+    }
+
+    .step-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      display: none;
+      font-size: 0.94rem;
+    }
+
+    .step-item.revealed {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .step-item.final-answer {
+      border-left-color: var(--success);
+      background: #ecfdf5;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-sm {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-sm:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-sm:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #cbd5e1;
+    }
+
+    /* Right-triangle Trainer */
+    .trainer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .trainer-sides {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 8px 0 12px;
+    }
+
+    .trainer-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-options label {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .quiz-result {
+      margin-top: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    /* Footer Navigation */
+    .ebook-footer {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .nav-btn:not(:disabled):hover {
+      background: var(--primary);
+    }
+
+    @media (max-width: 740px) {
+      .grid-2, .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ebook-container">
+    <!-- Header -->
+    <div class="ebook-header">
+      <div class="ebook-title">📐 MULTIMEDIA FOR MATHEMATICS | Интерактивті Мини-оқулық</div>
+      <div class="page-indicator" id="pageIndicator">1 / 6 бет</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Page Dots -->
+    <div class="page-dots" id="pageDots"></div>
+
+    <!-- PAGE 1: Cover & YouTube Video -->
+    <section class="page active" data-page="1">
+      <span class="badge">Геометрия • 8-сынып</span>
+      <h1>Пифагор теоремасы: Тікбұрышты үшбұрыштың құпиясы</h1>
+      <div class="hero-box">
+        <h3>🎯 Оқу мақсаты:</h3>
+        <p>Тікбұрышты үшбұрыштың қабырғалары арасындағы байланысты түсіну, Пифагор үштіктерін зерттеу және теореманы практикалық есептерде қолдану.</p>
+        <p style="margin-bottom:0;"><strong>💡 Қызықты дерек:</strong> Тік бұрыш жасайтын бүтін сандар жиыны (мысалы, 3, 4, 5) құрылыс пен сәулет өнерінде ежелден қолданылып келеді.</p>
+      </div>
+
+      <h3>🎥 Бейнесабақ (YouTube Lesson)</h3>
+      <p>Тақырыптың толық түсіндірмесін төмендегі терезеден көріңіз (өз YouTube видеоңыздың embed сілтемесін қойыңыз):</p>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/YompsDlEdtc"
+          title="Пифагор теоремасы бейнесабақ"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Theory -->
+    <section class="page" data-page="2">
+      <h2>1. Негізгі теория және формула</h2>
+      <p><strong>Тікбұрышты үшбұрыш</strong> — бір бұрышы 90° болатын үшбұрыш.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Үшбұрыш элементтері:</h3>
+          <ul style="padding-left: 18px;">
+            <li><strong>Катеттер (a және b):</strong> Тік бұрышты құрайтын екі қабырға.</li>
+            <li><strong>Гипотенуза (c):</strong> Тік бұрышқа қарсы жатқан ең ұзын қабырға.</li>
+          </ul>
+          <div style="text-align:center; margin-top: 14px;">
+            <svg width="220" height="155" viewBox="0 0 220 155">
+              <polygon points="40,20 40,125 180,125" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+              <polyline points="40,110 55,110 55,125" fill="none" stroke="#1e293b" stroke-width="2"/>
+              <text x="20" y="78" font-size="16" font-weight="bold" fill="#1e293b">a</text>
+              <text x="105" y="145" font-size="16" font-weight="bold" fill="#1e293b">b</text>
+              <text x="115" y="65" font-size="16" font-weight="bold" fill="#dc2626">c</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Пифагор теоремасы:</h3>
+          <p>Тікбұрышты үшбұрыштың гипотенузасының квадраты катеттерінің квадраттарының қосындысына тең.</p>
+          <div class="formula-box">
+            <span>c²</span> = a² + b²
+          </div>
+          <ul style="padding-left: 18px;">
+            <li>Гипотенуза: <strong>c = √(a² + b²)</strong></li>
+            <li>a катеті: <strong>a = √(c² − b²)</strong></li>
+            <li>b катеті: <strong>b = √(c² − a²)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Interactive Simulator + Pythagorean Triple Finder -->
+    <section class="page" data-page="3">
+      <h2>2. Интерактивті зертхана: Шаршылар және Пифагор үштігі</h2>
+      <p>Катеттерді өзгертіп, шаршылардың аудандарын салыстырыңыз. Егер гипотенуза <strong>c</strong> бүтін сан шықса, жүйе <strong>Пифагор үштігін</strong> табады!</p>
+
+      <div class="sim-layout">
+        <div class="svg-stage">
+          <svg id="pythagorasSvg" width="340" height="310" viewBox="0 0 340 310"></svg>
+        </div>
+
+        <div>
+          <div class="preset-row">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center;">Дайын үштіктер:</span>
+            <button class="preset-btn" onclick="setPreset(3, 4)">3 – 4 – 5</button>
+            <button class="preset-btn" onclick="setPreset(5, 12)">5 – 12 – 13</button>
+            <button class="preset-btn" onclick="setPreset(8, 15)">8 – 15 – 17</button>
+          </div>
+
+          <div class="slider-group">
+            <label for="sliderA">
+              <span>Катет a (тік):</span>
+              <span id="valA" style="color: var(--primary);">3</span>
+            </label>
+            <input type="range" id="sliderA" min="1" max="15" step="1" value="3" />
+          </div>
+
+          <div class="slider-group">
+            <label for="sliderB">
+              <span>Катет b (көлденең):</span>
+              <span id="valB" style="color: var(--success);">4</span>
+            </label>
+            <input type="range" id="sliderB" min="1" max="15" step="1" value="4" />
+          </div>
+
+          <div class="triple-banner" id="tripleBanner">
+            <!-- JS арқылы толықтырылады -->
+          </div>
+
+          <div class="calc-readout" id="calcReadout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Step-by-Step Solved Examples 1 & 2 -->
+    <section class="page" data-page="4">
+      <h2>3. Қадамдап ашылатын есептер (1- және 2-мысал)</h2>
+      <p>Алдымен есепті өзіңіз шығарып көріңіз, содан кейін батырма арқылы қадамдарды біртіндеп ашыңыз.</p>
+
+      <div class="grid-2">
+        <!-- Example 1 -->
+        <div class="card">
+          <span class="badge">1-мысал • Гипотенузаны табу</span>
+          <p>Катеттері <strong>a = 5 см</strong> және <strong>b = 12 см</strong> болатын тікбұрышты үшбұрыштың гипотенузасын табыңыз.</p>
+
+          <ul class="step-list" id="ex1Steps">
+            <li class="step-item"><strong>1-қадам:</strong> Формуланы жазамыз: c² = a² + b²</li>
+            <li class="step-item"><strong>2-қадам:</strong> Мәндерді қоямыз: c² = 5² + 12² = 25 + 144 = 169</li>
+            <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> c = √169 = 13 см</li>
+          </ul>
+
+          <div class="btn-row">
+            <button class="btn-sm" id="ex1NextBtn" onclick="revealNextStep('ex1', 3)">Келесі қадамды ашу</button>
+            <button class="btn-ghost" onclick="revealAllSteps('ex1', 3)">Барлығын көрсету</button>
+            <button class="btn-ghost" onclick="resetSteps('ex1', 3)">Жасыру</button>
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="card">
+          <span class="badge" style="background: var(--success);">2-мысал • Катетті табу</span>
+          <p>Гипотенузасы <strong>c = 10 см</strong>, ал бір катеті <strong>a = 6 см</strong> болатын тікбұрышты үшбұрыштың екінші катетін табыңыз.</p>
+
+          <ul class="step-list" id="ex2Steps">
+            <li class="step-item"><strong>1-қадам:</strong> Катет формуласын қолданамыз: b² = c² − a²</li>
+            <li class="step-item"><strong>2-қадам:</strong> Есептейміз: b² = 10² − 6² = 100 − 36 = 64</li>
+            <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> b = √64 = 8 см</li>
+          </ul>
+
+          <div class="btn-row">
+            <button class="btn-sm" id="ex2NextBtn" onclick="revealNextStep('ex2', 3)">Келесі қадамды ашу</button>
+            <button class="btn-ghost" onclick="revealAllSteps('ex2', 3)">Барлығын көрсету</button>
+            <button class="btn-ghost" onclick="resetSteps('ex2', 3)">Жасыру</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Practical Step Example + Right-Triangle Trainer -->
+    <section class="page" data-page="5">
+      <h2>4. Өмірлік есеп және «Тікбұрышты ма?» тренажері</h2>
+
+      <div class="card">
+        <span class="badge" style="background: var(--accent); color: #000;">3-мысал • Қабырғаға сүйенген баспалдақ</span>
+        <p>Ұзындығы <strong>5 м</strong> баспалдақ тік қабырғаға сүйеніп тұр; төменгі ұшы қабырғадан <strong>3 м</strong> қашықтықта. Баспалдақтың жоғарғы ұшы қандай биіктікте тұр?</p>
+
+        <ul class="step-list" id="ex3Steps">
+          <li class="step-item"><strong>1-қадам:</strong> Баспалдақ — гипотенуза (c = 5 м), жердегі арақашықтық — катет (b = 3 м).</li>
+          <li class="step-item"><strong>2-қадам:</strong> Биіктікті табамыз: h² = 5² − 3² = 25 − 9 = 16.</li>
+          <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> h = √16 = 4 м биіктікте.</li>
+        </ul>
+
+        <div class="btn-row">
+          <button class="btn-sm" id="ex3NextBtn" onclick="revealNextStep('ex3', 3)">Келесі қадамды ашу</button>
+          <button class="btn-ghost" onclick="revealAllSteps('ex3', 3)">Барлығын көрсету</button>
+          <button class="btn-ghost" onclick="resetSteps('ex3', 3)">Жасыру</button>
+        </div>
+      </div>
+
+      <!-- Interactive Right-Triangle Trainer -->
+      <div class="trainer-box">
+        <h3>⚡ Интерактивті тренажер: «Үшбұрыш тікбұрышты ма?»</h3>
+        <p style="margin-bottom:4px; font-size:0.92rem;">Ең үлкен қабырғаның квадраты қалған екеуінің квадраттарының қосындысына тең бе? Тексеріп көріңіз:</p>
+        <div class="trainer-sides" id="trainerSides">Қабырғалары: 6, 8, 10</div>
+
+        <div class="btn-row">
+          <button class="btn-sm" onclick="answerTrainer(true)">✓ Тікбұрышты</button>
+          <button class="btn-sm" style="background: var(--danger);" onclick="answerTrainer(false)">✕ Тікбұрышты емес</button>
+          <button class="btn-ghost" onclick="nextTrainerCase()">Келесі үшбұрыш →</button>
+        </div>
+
+        <div class="trainer-feedback" id="trainerFeedback"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: Quiz & References -->
+    <section class="page" data-page="6">
+      <h2>5. Қорытынды тест және Дереккөздер</h2>
+
+      <div id="quizContainer">
+        <div class="quiz-item">
+          <div class="quiz-q">1. Пифагор теоремасының дұрыс формуласын көрсетіңіз:</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> a + b = c</label>
+            <label><input type="radio" name="q1" value="b"> c² = a² + b²</label>
+            <label><input type="radio" name="q1" value="c"> c² = a² − b²</label>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">2. Катеттері 6 және 8 болатын тікбұрышты үшбұрыштың гипотенузасы нешеге тең?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> 10</label>
+            <label><input type="radio" name="q2" value="b"> 14</label>
+            <label><input type="radio" name="q2" value="c"> 12</label>
+          </div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">3. Қай сандар тізбегі Пифагор үштігін құрайды?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> 3, 4, 5</label>
+            <label><input type="radio" name="q3" value="b"> 5, 6, 7</label>
+            <label><input type="radio" name="q3" value="c"> 2, 4, 5</label>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="checkQuiz()">Тестті тексеру</button>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+
+      <div class="card" style="margin-top: 18px; font-size: 0.88rem;">
+        <h3>📚 Дереккөздер мен сілтемелер:</h3>
+        <ul style="padding-left: 18px; margin-bottom:0;">
+          <li>Шыныбеков Ә.Н. «Геометрия», 8-сынып оқулығы.</li>
+          <li>Интерактивті визуализация және тренажерлер: HTML5 / SVG / JavaScript.</li>
+          <li>Топтың бейнесабағы: <a href="https://www.youtube.com/" target="_blank">YouTube сілтемесі</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer Navigation -->
+    <div class="ebook-footer">
+      <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Алдыңғы бет</button>
+      <span style="font-size: 0.84rem; color: var(--muted);">← → батырмаларымен де парақтауға болады</span>
+      <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Келесі бет →</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Беттерді басқару
+    let currentPage = 1;
+    const totalPages = 6;
+    const pages = document.querySelectorAll('.page');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageDots = document.getElementById('pageDots');
+
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'dot' + (i === 1 ? ' active' : '');
+      btn.textContent = i;
+      btn.onclick = () => goToPage(i);
+      pageDots.appendChild(btn);
+    }
+
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      currentPage = pageNum;
+      pages.forEach(p => p.classList.toggle('active', Number(p.dataset.page) === currentPage));
+      document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx + 1 === currentPage));
+      pageIndicator.textContent = `${currentPage} / ${totalPages} бет`;
+      progressFill.style.width = `${(currentPage / totalPages) * 100}%`;
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+    }
+
+    function changePage(step) {
+      goToPage(currentPage + step);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changePage(1);
+      if (e.key === 'ArrowLeft') changePage(-1);
+    });
+
+    // 2. Пифагор үштігін табатын интерактивті симулятор (3-бет)
+    const sliderA = document.getElementById('sliderA');
+    const sliderB = document.getElementById('sliderB');
+    const valA = document.getElementById('valA');
+    const valB = document.getElementById('valB');
+    const calcReadout = document.getElementById('calcReadout');
+    const tripleBanner = document.getElementById('tripleBanner');
+    const svg = document.getElementById('pythagorasSvg');
+
+    function setPreset(a, b) {
+      sliderA.value = a;
+      sliderB.value = b;
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const a = Number(sliderA.value);
+      const b = Number(sliderB.value);
+      const c2 = a * a + b * b;
+      const c = Math.sqrt(c2);
+      const isIntegerC = Number.isInteger(c);
+      const cDisplay = isIntegerC ? c : c.toFixed(2);
+
+      valA.textContent = a;
+      valB.textContent = b;
+
+      if (isIntegerC) {
+        tripleBanner.className = 'triple-banner show';
+        tripleBanner.textContent = `🎉 Пифагор үштігі табылды! (${a}, ${b}, ${c}) — барлығы бүтін сан!`;
+      } else {
+        tripleBanner.className = 'triple-banner';
+        tripleBanner.textContent = '';
+      }
+
+      calcReadout.innerHTML = `
+        <div><strong>a²</strong> = ${a}² = <span style="color:#2563eb;font-weight:700;">${a * a}</span></div>
+        <div><strong>b²</strong> = ${b}² = <span style="color:#10b981;font-weight:700;">${b * b}</span></div>
+        <hr style="margin:8px 0; border:0; border-top:1px solid #bfdbfe;">
+        <div><strong>c² = a² + b²</strong> = ${a * a} + ${b * b} = <span style="color:#dc2626;font-weight:700;">${c2}</span></div>
+        <div><strong>Гипотенуза c</strong> = √${c2} ${isIntegerC ? '=' : '≈'} <span style="color:#dc2626;font-weight:700;">${cDisplay}</span></div>
+      `;
+
+      const scale = Math.min(14, 150 / Math.max(a, b));
+      const originX = 125;
+      const originY = 175;
+      const lenA = a * scale;
+      const lenB = b * scale;
+
+      const x1 = originX, y1 = originY - lenA;
+      const x2 = originX, y2 = originY;
+      const x3 = originX + lenB, y3 = originY;
+
+      svg.innerHTML = `
+        <rect x="${originX - lenA}" y="${originY - lenA}" width="${lenA}" height="${lenA}"
+              fill="rgba(37, 99, 235, 0.2)" stroke="#2563eb" stroke-width="2"/>
+        <text x="${originX - lenA / 2}" y="${originY - lenA / 2 + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">a²=${a*a}</text>
+
+        <rect x="${originX}" y="${originY}" width="${lenB}" height="${lenB}"
+              fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+        <text x="${originX + lenB / 2}" y="${originY + lenB / 2 + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">b²=${b*b}</text>
+
+        <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="${(x1 + x3) / 2 + 12}" y="${(y1 + y3) / 2 - 8}" font-size="12" font-weight="bold" fill="#dc2626">c = ${cDisplay}</text>
+      `;
+    }
+
+    sliderA.addEventListener('input', updateSimulator);
+    sliderB.addEventListener('input', updateSimulator);
+    updateSimulator();
+
+    // 3. Қадамдап ашылатын есептер (4- және 5-беттер)
+    const stepState = { ex1: 0, ex2: 0, ex3: 0 };
+
+    function renderSteps(key, total) {
+      const items = document.querySelectorAll(`#${key}Steps .step-item`);
+      items.forEach((el, idx) => {
+        el.classList.toggle('revealed', idx < stepState[key]);
+      });
+      const nextBtn = document.getElementById(`${key}NextBtn`);
+      if (nextBtn) nextBtn.disabled = stepState[key] >= total;
+    }
+
+    function revealNextStep(key, total) {
+      if (stepState[key] < total) {
+        stepState[key]++;
+        renderSteps(key, total);
+      }
+    }
+
+    function revealAllSteps(key, total) {
+      stepState[key] = total;
+      renderSteps(key, total);
+    }
+
+    function resetSteps(key, total) {
+      stepState[key] = 0;
+      renderSteps(key, total);
+    }
+
+    // 4. «Тікбұрышты ма?» мини-тренажері (5-бет)
+    const trainerCases = [
+      { sides: [6, 8, 10], isRight: true, note: "6² + 8² = 36 + 64 = 100 және 10² = 100. Теңдік орындалады!" },
+      { sides: [4, 5, 7], isRight: false, note: "4² + 5² = 16 + 25 = 41, ал 7² = 49. 41 ≠ 49, демек тікбұрышты емес." },
+      { sides: [5, 12, 13], isRight: true, note: "5² + 12² = 25 + 144 = 169 және 13² = 169. Тікбұрышты үшбұрыш!" },
+      { sides: [7, 8, 11], isRight: false, note: "7² + 8² = 49 + 64 = 113, ал 11² = 121. Теңдік орындалмайды." },
+      { sides: [9, 12, 15], isRight: true, note: "9² + 12² = 81 + 144 = 225 және 15² = 225. Тікбұрышты үшбұрыш!" }
+    ];
+
+    let trainerIndex = 0;
+    const trainerSidesEl = document.getElementById('trainerSides');
+    const trainerFeedbackEl = document.getElementById('trainerFeedback');
+
+    function updateTrainerDisplay() {
+      const current = trainerCases[trainerIndex];
+      trainerSidesEl.textContent = `Қабырғалары: ${current.sides.join(', ')}`;
+      trainerFeedbackEl.style.display = 'none';
+      trainerFeedbackEl.textContent = '';
+    }
+
+    function answerTrainer(userChoice) {
+      const current = trainerCases[trainerIndex];
+      const isCorrect = userChoice === current.isRight;
+      trainerFeedbackEl.style.display = 'block';
+      if (isCorrect) {
+        trainerFeedbackEl.style.background = '#d1fae5';
+        trainerFeedbackEl.style.color = '#065f46';
+        trainerFeedbackEl.textContent = `Дұрыс! ${current.note}`;
+      } else {
+        trainerFeedbackEl.style.background = '#fee2e2';
+        trainerFeedbackEl.style.color = '#991b1b';
+        trainerFeedbackEl.textContent = `Қате. ${current.note}`;
+      }
+    }
+
+    function nextTrainerCase() {
+      trainerIndex = (trainerIndex + 1) % trainerCases.length;
+      updateTrainerDisplay();
+    }
+
+    updateTrainerDisplay();
+
+    // 5. Қорытынды тест (6-бет)
+    function checkQuiz() {
+      const answers = { q1: 'b', q2: 'a', q3: 'a' };
+      let score = 0;
+      for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) score++;
+      }
+      const res = document.getElementById('quizResult');
+      res.style.display = 'block';
+      if (score === 3) {
+        res.style.background = '#d1fae5';
+        res.style.color = '#065f46';
+        res.textContent = `Керемет! 3 сұрақтың ${score}-еуі дұрыс (100%).`;
+      } else {
+        res.style.background = '#fef3c7';
+        res.style.color = '#92400e';
+        res.textContent = `Нәтиже: 3 сұрақтың ${score}-еуі дұрыс. Зертхана мен мысалдарды қайта тексеріп көріңіз.`;
+      }
+    }
+  </script>
+</body>
+</html>
