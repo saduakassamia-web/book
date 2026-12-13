@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Пифагор теоремасы — Интерактивті мини-оқулық</title>
+  <title>The Pythagorean Theorem — Interactive Mini E-book</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -62,7 +62,7 @@
     }
 
     .ebook-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
@@ -506,8 +506,8 @@
   <div class="ebook-container">
     <!-- Header -->
     <div class="ebook-header">
-      <div class="ebook-title">📐 MULTIMEDIA FOR MATHEMATICS | Интерактивті Мини-оқулық</div>
-      <div class="page-indicator" id="pageIndicator">1 / 6 бет</div>
+      <div class="ebook-title">📐 MULTIMEDIA FOR MATHEMATICS | Interactive Mini E-book</div>
+      <div class="page-indicator" id="pageIndicator">Page 1 / 6</div>
     </div>
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
@@ -518,20 +518,20 @@
 
     <!-- PAGE 1: Cover & YouTube Video -->
     <section class="page active" data-page="1">
-      <span class="badge">Геометрия • 8-сынып</span>
-      <h1>Пифагор теоремасы: Тікбұрышты үшбұрыштың құпиясы</h1>
+      <span class="badge">Geometry • Grade 8</span>
+      <h1>The Pythagorean Theorem: Inside a Right Triangle</h1>
       <div class="hero-box">
-        <h3>🎯 Оқу мақсаты:</h3>
-        <p>Тікбұрышты үшбұрыштың қабырғалары арасындағы байланысты түсіну, Пифагор үштіктерін зерттеу және теореманы практикалық есептерде қолдану.</p>
-        <p style="margin-bottom:0;"><strong>💡 Қызықты дерек:</strong> Тік бұрыш жасайтын бүтін сандар жиыны (мысалы, 3, 4, 5) құрылыс пен сәулет өнерінде ежелден қолданылып келеді.</p>
+        <h3>🎯 Learning Objective:</h3>
+        <p>Understand the relationship between the sides of a right triangle, explore Pythagorean triples, and apply the theorem to real-world problems.</p>
+        <p style="margin-bottom:0;"><strong>💡 Fun Fact:</strong> Sets of whole numbers that form a right triangle (such as 3, 4, and 5) have been used in construction and surveying since antiquity.</p>
       </div>
 
-      <h3>🎥 Бейнесабақ (YouTube Lesson)</h3>
-      <p>Тақырыптың толық түсіндірмесін төмендегі терезеден көріңіз (өз YouTube видеоңыздың embed сілтемесін қойыңыз):</p>
+      <h3>🎥 Video Lesson (YouTube)</h3>
+      <p>Watch our full video walkthrough below (replace the embed URL with your group's YouTube video link):</p>
       <div class="video-wrapper">
         <iframe
           src="https://www.youtube.com/embed/YompsDlEdtc"
-          title="Пифагор теоремасы бейнесабақ"
+          title="Pythagorean Theorem Video Lesson"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
@@ -540,15 +540,15 @@
 
     <!-- PAGE 2: Theory -->
     <section class="page" data-page="2">
-      <h2>1. Негізгі теория және формула</h2>
-      <p><strong>Тікбұрышты үшбұрыш</strong> — бір бұрышы 90° болатын үшбұрыш.</p>
+      <h2>1. Core Theory & Formula</h2>
+      <p>A <strong>right triangle</strong> is a triangle with one 90° (right) angle.</p>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Үшбұрыш элементтері:</h3>
+          <h3>Parts of a Right Triangle:</h3>
           <ul style="padding-left: 18px;">
-            <li><strong>Катеттер (a және b):</strong> Тік бұрышты құрайтын екі қабырға.</li>
-            <li><strong>Гипотенуза (c):</strong> Тік бұрышқа қарсы жатқан ең ұзын қабырға.</li>
+            <li><strong>Legs (a and b):</strong> The two sides that form the 90° angle.</li>
+            <li><strong>Hypotenuse (c):</strong> The longest side, directly opposite the right angle.</li>
           </ul>
           <div style="text-align:center; margin-top: 14px;">
             <svg width="220" height="155" viewBox="0 0 220 155">
@@ -562,15 +562,15 @@
         </div>
 
         <div class="card">
-          <h3>Пифагор теоремасы:</h3>
-          <p>Тікбұрышты үшбұрыштың гипотенузасының квадраты катеттерінің квадраттарының қосындысына тең.</p>
+          <h3>The Pythagorean Theorem:</h3>
+          <p>In any right triangle, the square of the hypotenuse equals the sum of the squares of the two legs.</p>
           <div class="formula-box">
             <span>c²</span> = a² + b²
           </div>
           <ul style="padding-left: 18px;">
-            <li>Гипотенуза: <strong>c = √(a² + b²)</strong></li>
-            <li>a катеті: <strong>a = √(c² − b²)</strong></li>
-            <li>b катеті: <strong>b = √(c² − a²)</strong></li>
+            <li>Hypotenuse: <strong>c = √(a² + b²)</strong></li>
+            <li>Leg a: <strong>a = √(c² − b²)</strong></li>
+            <li>Leg b: <strong>b = √(c² − a²)</strong></li>
           </ul>
         </div>
       </div>
@@ -578,8 +578,8 @@
 
     <!-- PAGE 3: Interactive Simulator + Pythagorean Triple Finder -->
     <section class="page" data-page="3">
-      <h2>2. Интерактивті зертхана: Шаршылар және Пифагор үштігі</h2>
-      <p>Катеттерді өзгертіп, шаршылардың аудандарын салыстырыңыз. Егер гипотенуза <strong>c</strong> бүтін сан шықса, жүйе <strong>Пифагор үштігін</strong> табады!</p>
+      <h2>2. Interactive Lab: Squares & Pythagorean Triples</h2>
+      <p>Adjust the legs to compare the areas of the squares. Whenever <strong>c</strong> is a whole number, you have found a <strong>Pythagorean triple</strong>!</p>
 
       <div class="sim-layout">
         <div class="svg-stage">
@@ -588,7 +588,7 @@
 
         <div>
           <div class="preset-row">
-            <span style="font-size:0.85rem; font-weight:600; align-self:center;">Дайын үштіктер:</span>
+            <span style="font-size:0.85rem; font-weight:600; align-self:center;">Presets:</span>
             <button class="preset-btn" onclick="setPreset(3, 4)">3 – 4 – 5</button>
             <button class="preset-btn" onclick="setPreset(5, 12)">5 – 12 – 13</button>
             <button class="preset-btn" onclick="setPreset(8, 15)">8 – 15 – 17</button>
@@ -596,7 +596,7 @@
 
           <div class="slider-group">
             <label for="sliderA">
-              <span>Катет a (тік):</span>
+              <span>Leg a (vertical):</span>
               <span id="valA" style="color: var(--primary);">3</span>
             </label>
             <input type="range" id="sliderA" min="1" max="15" step="1" value="3" />
@@ -604,15 +604,13 @@
 
           <div class="slider-group">
             <label for="sliderB">
-              <span>Катет b (көлденең):</span>
+              <span>Leg b (horizontal):</span>
               <span id="valB" style="color: var(--success);">4</span>
             </label>
             <input type="range" id="sliderB" min="1" max="15" step="1" value="4" />
           </div>
 
-          <div class="triple-banner" id="tripleBanner">
-            <!-- JS арқылы толықтырылады -->
-          </div>
+          <div class="triple-banner" id="tripleBanner"></div>
 
           <div class="calc-readout" id="calcReadout"></div>
         </div>
@@ -621,43 +619,43 @@
 
     <!-- PAGE 4: Step-by-Step Solved Examples 1 & 2 -->
     <section class="page" data-page="4">
-      <h2>3. Қадамдап ашылатын есептер (1- және 2-мысал)</h2>
-      <p>Алдымен есепті өзіңіз шығарып көріңіз, содан кейін батырма арқылы қадамдарды біртіндеп ашыңыз.</p>
+      <h2>3. Step-by-Step Solved Examples (1 & 2)</h2>
+      <p>Try solving each problem on your own first, then reveal the steps one by one.</p>
 
       <div class="grid-2">
         <!-- Example 1 -->
         <div class="card">
-          <span class="badge">1-мысал • Гипотенузаны табу</span>
-          <p>Катеттері <strong>a = 5 см</strong> және <strong>b = 12 см</strong> болатын тікбұрышты үшбұрыштың гипотенузасын табыңыз.</p>
+          <span class="badge">Example 1 • Find the Hypotenuse</span>
+          <p>A right triangle has legs <strong>a = 5 cm</strong> and <strong>b = 12 cm</strong>. Find the hypotenuse.</p>
 
           <ul class="step-list" id="ex1Steps">
-            <li class="step-item"><strong>1-қадам:</strong> Формуланы жазамыз: c² = a² + b²</li>
-            <li class="step-item"><strong>2-қадам:</strong> Мәндерді қоямыз: c² = 5² + 12² = 25 + 144 = 169</li>
-            <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> c = √169 = 13 см</li>
+            <li class="step-item"><strong>Step 1:</strong> Write the formula: c² = a² + b²</li>
+            <li class="step-item"><strong>Step 2:</strong> Substitute values: c² = 5² + 12² = 25 + 144 = 169</li>
+            <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> c = √169 = 13 cm</li>
           </ul>
 
           <div class="btn-row">
-            <button class="btn-sm" id="ex1NextBtn" onclick="revealNextStep('ex1', 3)">Келесі қадамды ашу</button>
-            <button class="btn-ghost" onclick="revealAllSteps('ex1', 3)">Барлығын көрсету</button>
-            <button class="btn-ghost" onclick="resetSteps('ex1', 3)">Жасыру</button>
+            <button class="btn-sm" id="ex1NextBtn" onclick="revealNextStep('ex1', 3)">Reveal Next Step</button>
+            <button class="btn-ghost" onclick="revealAllSteps('ex1', 3)">Show All</button>
+            <button class="btn-ghost" onclick="resetSteps('ex1', 3)">Hide</button>
           </div>
         </div>
 
         <!-- Example 2 -->
         <div class="card">
-          <span class="badge" style="background: var(--success);">2-мысал • Катетті табу</span>
-          <p>Гипотенузасы <strong>c = 10 см</strong>, ал бір катеті <strong>a = 6 см</strong> болатын тікбұрышты үшбұрыштың екінші катетін табыңыз.</p>
+          <span class="badge" style="background: var(--success);">Example 2 • Find a Missing Leg</span>
+          <p>A right triangle has hypotenuse <strong>c = 10 cm</strong> and leg <strong>a = 6 cm</strong>. Find the other leg.</p>
 
           <ul class="step-list" id="ex2Steps">
-            <li class="step-item"><strong>1-қадам:</strong> Катет формуласын қолданамыз: b² = c² − a²</li>
-            <li class="step-item"><strong>2-қадам:</strong> Есептейміз: b² = 10² − 6² = 100 − 36 = 64</li>
-            <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> b = √64 = 8 см</li>
+            <li class="step-item"><strong>Step 1:</strong> Rearrange for a leg: b² = c² − a²</li>
+            <li class="step-item"><strong>Step 2:</strong> Calculate: b² = 10² − 6² = 100 − 36 = 64</li>
+            <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> b = √64 = 8 cm</li>
           </ul>
 
           <div class="btn-row">
-            <button class="btn-sm" id="ex2NextBtn" onclick="revealNextStep('ex2', 3)">Келесі қадамды ашу</button>
-            <button class="btn-ghost" onclick="revealAllSteps('ex2', 3)">Барлығын көрсету</button>
-            <button class="btn-ghost" onclick="resetSteps('ex2', 3)">Жасыру</button>
+            <button class="btn-sm" id="ex2NextBtn" onclick="revealNextStep('ex2', 3)">Reveal Next Step</button>
+            <button class="btn-ghost" onclick="revealAllSteps('ex2', 3)">Show All</button>
+            <button class="btn-ghost" onclick="resetSteps('ex2', 3)">Hide</button>
           </div>
         </div>
       </div>
@@ -665,35 +663,35 @@
 
     <!-- PAGE 5: Practical Step Example + Right-Triangle Trainer -->
     <section class="page" data-page="5">
-      <h2>4. Өмірлік есеп және «Тікбұрышты ма?» тренажері</h2>
+      <h2>4. Real-World Problem & "Is It a Right Triangle?" Trainer</h2>
 
       <div class="card">
-        <span class="badge" style="background: var(--accent); color: #000;">3-мысал • Қабырғаға сүйенген баспалдақ</span>
-        <p>Ұзындығы <strong>5 м</strong> баспалдақ тік қабырғаға сүйеніп тұр; төменгі ұшы қабырғадан <strong>3 м</strong> қашықтықта. Баспалдақтың жоғарғы ұшы қандай биіктікте тұр?</p>
+        <span class="badge" style="background: var(--accent); color: #000;">Example 3 • Ladder Against a Wall</span>
+        <p>A <strong>5 m</strong> ladder leans against a vertical wall with its base <strong>3 m</strong> away from the wall. How high up the wall does the top of the ladder reach?</p>
 
         <ul class="step-list" id="ex3Steps">
-          <li class="step-item"><strong>1-қадам:</strong> Баспалдақ — гипотенуза (c = 5 м), жердегі арақашықтық — катет (b = 3 м).</li>
-          <li class="step-item"><strong>2-қадам:</strong> Биіктікті табамыз: h² = 5² − 3² = 25 − 9 = 16.</li>
-          <li class="step-item final-answer"><strong>3-қадам (Жауабы):</strong> h = √16 = 4 м биіктікте.</li>
+          <li class="step-item"><strong>Step 1:</strong> The ladder is the hypotenuse (c = 5 m), and the distance from the wall is one leg (b = 3 m).</li>
+          <li class="step-item"><strong>Step 2:</strong> Solve for height squared: h² = 5² − 3² = 25 − 9 = 16.</li>
+          <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> h = √16 = 4 m high.</li>
         </ul>
 
         <div class="btn-row">
-          <button class="btn-sm" id="ex3NextBtn" onclick="revealNextStep('ex3', 3)">Келесі қадамды ашу</button>
-          <button class="btn-ghost" onclick="revealAllSteps('ex3', 3)">Барлығын көрсету</button>
-          <button class="btn-ghost" onclick="resetSteps('ex3', 3)">Жасыру</button>
+          <button class="btn-sm" id="ex3NextBtn" onclick="revealNextStep('ex3', 3)">Reveal Next Step</button>
+          <button class="btn-ghost" onclick="revealAllSteps('ex3', 3)">Show All</button>
+          <button class="btn-ghost" onclick="resetSteps('ex3', 3)">Hide</button>
         </div>
       </div>
 
       <!-- Interactive Right-Triangle Trainer -->
       <div class="trainer-box">
-        <h3>⚡ Интерактивті тренажер: «Үшбұрыш тікбұрышты ма?»</h3>
-        <p style="margin-bottom:4px; font-size:0.92rem;">Ең үлкен қабырғаның квадраты қалған екеуінің квадраттарының қосындысына тең бе? Тексеріп көріңіз:</p>
-        <div class="trainer-sides" id="trainerSides">Қабырғалары: 6, 8, 10</div>
+        <h3>⚡ Interactive Trainer: "Is It a Right Triangle?"</h3>
+        <p style="margin-bottom:4px; font-size:0.92rem;">Does the square of the longest side equal the sum of the squares of the other two sides?</p>
+        <div class="trainer-sides" id="trainerSides">Side lengths: 6, 8, 10</div>
 
         <div class="btn-row">
-          <button class="btn-sm" onclick="answerTrainer(true)">✓ Тікбұрышты</button>
-          <button class="btn-sm" style="background: var(--danger);" onclick="answerTrainer(false)">✕ Тікбұрышты емес</button>
-          <button class="btn-ghost" onclick="nextTrainerCase()">Келесі үшбұрыш →</button>
+          <button class="btn-sm" onclick="answerTrainer(true)">✓ Right Triangle</button>
+          <button class="btn-sm" style="background: var(--danger);" onclick="answerTrainer(false)">✕ Not a Right Triangle</button>
+          <button class="btn-ghost" onclick="nextTrainerCase()">Next Triangle →</button>
         </div>
 
         <div class="trainer-feedback" id="trainerFeedback"></div>
@@ -702,11 +700,11 @@
 
     <!-- PAGE 6: Quiz & References -->
     <section class="page" data-page="6">
-      <h2>5. Қорытынды тест және Дереккөздер</h2>
+      <h2>5. Knowledge Check Quiz & References</h2>
 
       <div id="quizContainer">
         <div class="quiz-item">
-          <div class="quiz-q">1. Пифагор теоремасының дұрыс формуласын көрсетіңіз:</div>
+          <div class="quiz-q">1. Which equation represents the Pythagorean Theorem?</div>
           <div class="quiz-options">
             <label><input type="radio" name="q1" value="a"> a + b = c</label>
             <label><input type="radio" name="q1" value="b"> c² = a² + b²</label>
@@ -715,7 +713,7 @@
         </div>
 
         <div class="quiz-item">
-          <div class="quiz-q">2. Катеттері 6 және 8 болатын тікбұрышты үшбұрыштың гипотенузасы нешеге тең?</div>
+          <div class="quiz-q">2. A right triangle has legs of length 6 and 8. What is the hypotenuse?</div>
           <div class="quiz-options">
             <label><input type="radio" name="q2" value="a"> 10</label>
             <label><input type="radio" name="q2" value="b"> 14</label>
@@ -724,7 +722,7 @@
         </div>
 
         <div class="quiz-item">
-          <div class="quiz-q">3. Қай сандар тізбегі Пифагор үштігін құрайды?</div>
+          <div class="quiz-q">3. Which set of numbers forms a Pythagorean triple?</div>
           <div class="quiz-options">
             <label><input type="radio" name="q3" value="a"> 3, 4, 5</label>
             <label><input type="radio" name="q3" value="b"> 5, 6, 7</label>
@@ -732,30 +730,30 @@
           </div>
         </div>
 
-        <button class="btn-primary" onclick="checkQuiz()">Тестті тексеру</button>
+        <button class="btn-primary" onclick="checkQuiz()">Check Answers</button>
         <div class="quiz-result" id="quizResult"></div>
       </div>
 
       <div class="card" style="margin-top: 18px; font-size: 0.88rem;">
-        <h3>📚 Дереккөздер мен сілтемелер:</h3>
+        <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
-          <li>Шыныбеков Ә.Н. «Геометрия», 8-сынып оқулығы.</li>
-          <li>Интерактивті визуализация және тренажерлер: HTML5 / SVG / JavaScript.</li>
-          <li>Топтың бейнесабағы: <a href="https://www.youtube.com/" target="_blank">YouTube сілтемесі</a></li>
+          <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
+          <li>Interactive visualizations and trainers: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Group Video Lesson: <a href="https://www.youtube.com/" target="_blank">YouTube Link</a></li>
         </ul>
       </div>
     </section>
 
     <!-- Footer Navigation -->
     <div class="ebook-footer">
-      <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Алдыңғы бет</button>
-      <span style="font-size: 0.84rem; color: var(--muted);">← → батырмаларымен де парақтауға болады</span>
-      <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Келесі бет →</button>
+      <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+      <span style="font-size: 0.84rem; color: var(--muted);">Tip: Use ← and → arrow keys to turn pages</span>
+      <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
     </div>
   </div>
 
   <script>
-    // 1. Беттерді басқару
+    // 1. Page Navigation
     let currentPage = 1;
     const totalPages = 6;
     const pages = document.querySelectorAll('.page');
@@ -778,7 +776,7 @@
       currentPage = pageNum;
       pages.forEach(p => p.classList.toggle('active', Number(p.dataset.page) === currentPage));
       document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx + 1 === currentPage));
-      pageIndicator.textContent = `${currentPage} / ${totalPages} бет`;
+      pageIndicator.textContent = `Page ${currentPage} / ${totalPages}`;
       progressFill.style.width = `${(currentPage / totalPages) * 100}%`;
       prevBtn.disabled = currentPage === 1;
       nextBtn.disabled = currentPage === totalPages;
@@ -793,7 +791,7 @@
       if (e.key === 'ArrowLeft') changePage(-1);
     });
 
-    // 2. Пифагор үштігін табатын интерактивті симулятор (3-бет)
+    // 2. Interactive Simulator & Pythagorean Triple Finder (Page 3)
     const sliderA = document.getElementById('sliderA');
     const sliderB = document.getElementById('sliderB');
     const valA = document.getElementById('valA');
@@ -821,7 +819,7 @@
 
       if (isIntegerC) {
         tripleBanner.className = 'triple-banner show';
-        tripleBanner.textContent = `🎉 Пифагор үштігі табылды! (${a}, ${b}, ${c}) — барлығы бүтін сан!`;
+        tripleBanner.textContent = `🎉 Pythagorean Triple Found! (${a}, ${b}, ${c}) — all three sides are whole numbers!`;
       } else {
         tripleBanner.className = 'triple-banner';
         tripleBanner.textContent = '';
@@ -832,7 +830,7 @@
         <div><strong>b²</strong> = ${b}² = <span style="color:#10b981;font-weight:700;">${b * b}</span></div>
         <hr style="margin:8px 0; border:0; border-top:1px solid #bfdbfe;">
         <div><strong>c² = a² + b²</strong> = ${a * a} + ${b * b} = <span style="color:#dc2626;font-weight:700;">${c2}</span></div>
-        <div><strong>Гипотенуза c</strong> = √${c2} ${isIntegerC ? '=' : '≈'} <span style="color:#dc2626;font-weight:700;">${cDisplay}</span></div>
+        <div><strong>Hypotenuse c</strong> = √${c2} ${isIntegerC ? '=' : '≈'} <span style="color:#dc2626;font-weight:700;">${cDisplay}</span></div>
       `;
 
       const scale = Math.min(14, 150 / Math.max(a, b));
@@ -863,7 +861,7 @@
     sliderB.addEventListener('input', updateSimulator);
     updateSimulator();
 
-    // 3. Қадамдап ашылатын есептер (4- және 5-беттер)
+    // 3. Progressive Step Reveal (Pages 4 & 5)
     const stepState = { ex1: 0, ex2: 0, ex3: 0 };
 
     function renderSteps(key, total) {
@@ -892,13 +890,13 @@
       renderSteps(key, total);
     }
 
-    // 4. «Тікбұрышты ма?» мини-тренажері (5-бет)
+    // 4. "Is It a Right Triangle?" Trainer (Page 5)
     const trainerCases = [
-      { sides: [6, 8, 10], isRight: true, note: "6² + 8² = 36 + 64 = 100 және 10² = 100. Теңдік орындалады!" },
-      { sides: [4, 5, 7], isRight: false, note: "4² + 5² = 16 + 25 = 41, ал 7² = 49. 41 ≠ 49, демек тікбұрышты емес." },
-      { sides: [5, 12, 13], isRight: true, note: "5² + 12² = 25 + 144 = 169 және 13² = 169. Тікбұрышты үшбұрыш!" },
-      { sides: [7, 8, 11], isRight: false, note: "7² + 8² = 49 + 64 = 113, ал 11² = 121. Теңдік орындалмайды." },
-      { sides: [9, 12, 15], isRight: true, note: "9² + 12² = 81 + 144 = 225 және 15² = 225. Тікбұрышты үшбұрыш!" }
+      { sides: [6, 8, 10], isRight: true, note: "6² + 8² = 36 + 64 = 100 and 10² = 100. It holds!" },
+      { sides: [4, 5, 7], isRight: false, note: "4² + 5² = 16 + 25 = 41, while 7² = 49. Since 41 ≠ 49, it is not a right triangle." },
+      { sides: [5, 12, 13], isRight: true, note: "5² + 12² = 25 + 144 = 169 and 13² = 169. Right triangle!" },
+      { sides: [7, 8, 11], isRight: false, note: "7² + 8² = 49 + 64 = 113, while 11² = 121. The equation does not hold." },
+      { sides: [9, 12, 15], isRight: true, note: "9² + 12² = 81 + 144 = 225 and 15² = 225. Right triangle!" }
     ];
 
     let trainerIndex = 0;
@@ -907,7 +905,7 @@
 
     function updateTrainerDisplay() {
       const current = trainerCases[trainerIndex];
-      trainerSidesEl.textContent = `Қабырғалары: ${current.sides.join(', ')}`;
+      trainerSidesEl.textContent = `Side lengths: ${current.sides.join(', ')}`;
       trainerFeedbackEl.style.display = 'none';
       trainerFeedbackEl.textContent = '';
     }
@@ -919,11 +917,11 @@
       if (isCorrect) {
         trainerFeedbackEl.style.background = '#d1fae5';
         trainerFeedbackEl.style.color = '#065f46';
-        trainerFeedbackEl.textContent = `Дұрыс! ${current.note}`;
+        trainerFeedbackEl.textContent = `Correct! ${current.note}`;
       } else {
         trainerFeedbackEl.style.background = '#fee2e2';
         trainerFeedbackEl.style.color = '#991b1b';
-        trainerFeedbackEl.textContent = `Қате. ${current.note}`;
+        trainerFeedbackEl.textContent = `Not quite. ${current.note}`;
       }
     }
 
@@ -934,7 +932,7 @@
 
     updateTrainerDisplay();
 
-    // 5. Қорытынды тест (6-бет)
+    // 5. Quiz Check (Page 6)
     function checkQuiz() {
       const answers = { q1: 'b', q2: 'a', q3: 'a' };
       let score = 0;
@@ -947,11 +945,11 @@
       if (score === 3) {
         res.style.background = '#d1fae5';
         res.style.color = '#065f46';
-        res.textContent = `Керемет! 3 сұрақтың ${score}-еуі дұрыс (100%).`;
+        res.textContent = `Great job! You got ${score} out of 3 right (100%).`;
       } else {
         res.style.background = '#fef3c7';
         res.style.color = '#92400e';
-        res.textContent = `Нәтиже: 3 сұрақтың ${score}-еуі дұрыс. Зертхана мен мысалдарды қайта тексеріп көріңіз.`;
+        res.textContent = `Score: ${score} out of 3. Review the lab and examples and try again.`;
       }
     }
   </script>
