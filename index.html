@@ -323,6 +323,8 @@
 
     .proof-tri {
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     .proof-inner-sq {
@@ -430,51 +432,7 @@
       display: none;
     }
 
-    /* Map Grid (Page 6) */
-    .map-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      background: #cbd5e1;
-      padding: 6px;
-      border-radius: 12px;
-      max-width: 440px;
-    }
-
-    .map-cell {
-      aspect-ratio: 1;
-      background: #f8fafc;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s, background 0.15s;
-    }
-
-    .map-cell:hover {
-      transform: scale(1.05);
-      background: #dbeafe;
-    }
-
-    .map-cell.start {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .map-cell.end {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .map-cell.path-street {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
+    /* Stats Card (Page 6) */
     .stats-card {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -620,9 +578,13 @@
       <span class="badge">Geometry • Grade 8</span>
       <h1>The Pythagorean Theorem: Inside a Right Triangle</h1>
       <div class="hero-box">
-        <h3>🎯 Learning Objective:</h3>
-        <p>Understand the relationship between the sides of a right triangle, watch a proof without words, explore shortest routes on a map, and test your speed.</p>
-        <p style="margin-bottom:0;"><strong>💡 Fun Fact:</strong> Sets of whole numbers that form a right triangle (such as 3, 4, and 5) have been used in construction and surveying since antiquity.</p>
+        <h3>🗺️ Inside This E-book:</h3>
+        <ul style="padding-left: 18px; margin-bottom: 0;">
+          <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
+          <li><strong>Visual Proof:</strong> See why a² + b² = c² works without a single word.</li>
+          <li><strong>Real-World Practice:</strong> Check ladder safety and solve step-by-step problems.</li>
+          <li><strong>Speed Challenge:</strong> Test how fast you can solve right-triangle puzzles.</li>
+        </ul>
       </div>
 
       <h3>🎥 Video Lesson (YouTube)</h3>
@@ -723,27 +685,24 @@
           <div>
             <span class="badge" style="background: var(--secondary);">Visual Rearrangement</span>
             <h3>Animated Proof Without Words</h3>
-            <p style="font-size:0.93rem;">Four identical right triangles (legs <em>a</em>, <em>b</em> and hypotenuse <em>c</em>) sit inside a square of side <strong>(a + b)</strong>. Click <strong>Start Proof</strong> to slide them into the corners and reveal the tilted square of area <strong>c²</strong>.</p>
+            <p style="font-size:0.93rem;">Four identical right triangles sit inside a square of side <strong>(a + b)</strong>. Click <strong>Start Proof</strong> to slide them into the corners and reveal the tilted square of area <strong>c²</strong>.</p>
             <div class="btn-row">
               <button class="btn-sm" onclick="startProofAnimation()">▶ Start Proof</button>
               <button class="btn-ghost" onclick="resetProofAnimation()">↺ Reset</button>
             </div>
             <p id="proofCaption" style="margin-top:10px; font-size:0.9rem; font-weight:600; color:var(--primary-dark);">
-              Initial state: 4 triangles + inner square c² = outer square (a + b)².
+              Click "Start Proof" to slide the 4 triangles into the corners and reveal c².
             </p>
           </div>
 
           <div class="svg-stage" style="min-height:250px;">
             <svg id="proofSvg" width="240" height="240" viewBox="0 0 240 240">
-              <!-- Outer square (a + b) = 180 (a=60, b=120) -->
               <rect x="30" y="30" width="180" height="180" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
-              <!-- Tilted inner square c^2 (revealed on proof) -->
               <polygon id="proofInnerSquare" class="proof-inner-sq"
                        points="90,30 210,90 150,210 30,150"
                        fill="rgba(245, 158, 11, 0.35)" stroke="#d97706" stroke-width="2.5"/>
               <text id="proofAreaLabel" class="proof-inner-sq" x="120" y="126" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e">c²</text>
 
-              <!-- 4 congruent triangles (shifted outward initially, sliding to corners) -->
               <g id="tri1" class="proof-tri">
                 <polygon points="30,30 90,30 30,150" fill="rgba(37, 99, 235, 0.75)" stroke="#1e3a8a" stroke-width="1.5"/>
               </g>
@@ -832,29 +791,36 @@
       </div>
     </section>
 
-    <!-- PAGE 6: Shortest Path on a Map -->
+    <!-- PAGE 6: Ladder Safety Lab (No derivatives) -->
     <section class="page" data-page="6">
-      <h2>5. Shortest Path on a Map</h2>
-      <p>Click any cell on the 8×6 city grid to move <strong>Start (A)</strong> or <strong>Finish (B)</strong>. Compare walking along the streets (<em>|Δx| + |Δy|</em>) versus a straight diagonal shortcut (<em>√(Δx² + Δy²)</em>).</p>
+      <h2>5. Ladder Safety Lab</h2>
+      <p>Adjust the ladder length and distance from the wall. Using <strong>h = √(c² − a²)</strong>, check how high it reaches and whether the angle follows the 4 : 1 safety rule.</p>
 
       <div class="sim-layout">
-        <div>
-          <div class="map-grid" id="mapGrid"></div>
-          <div class="btn-row" style="margin-top:10px;">
-            <button class="btn-sm" id="modeStartBtn" onclick="setMapMode('start')">Move Start (A)</button>
-            <button class="btn-sm" style="background:var(--success);" id="modeEndBtn" onclick="setMapMode('end')">Move Finish (B)</button>
-            <button class="btn-ghost" onclick="resetMap()">Reset Points</button>
-          </div>
+        <div class="svg-stage" style="min-height:280px;">
+          <svg id="ladderSvg" width="340" height="260" viewBox="0 0 340 260"></svg>
         </div>
 
         <div class="stats-card">
-          <h3>Route Comparison (1 block = 100 m)</h3>
-          <div class="stat-line"><span>Horizontal blocks (Δx):</span><strong id="mapDx">3</strong></div>
-          <div class="stat-line"><span>Vertical blocks (Δy):</span><strong id="mapDy">4</strong></div>
-          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
-          <div class="stat-line"><span>Street path (Δx + Δy):</span><strong id="mapStreet">700 m</strong></div>
-          <div class="stat-line"><span>Straight path (√(Δx²+Δy²)):</span><strong id="mapDirect" style="color:var(--primary-dark);">500 m</strong></div>
-          <div class="stat-line"><span>Distance saved:</span><strong id="mapSaved" style="color:var(--success);">200 m (28.6%)</strong></div>
+          <div class="slider-group">
+            <label for="ladderLen">
+              <span>Ladder length (c):</span>
+              <span id="ladderLenVal">5 m</span>
+            </label>
+            <input type="range" id="ladderLen" min="3" max="10" step="1" value="5" />
+          </div>
+
+          <div class="slider-group">
+            <label for="ladderBase">
+              <span>Distance from wall (a):</span>
+              <span id="ladderBaseVal">1 m</span>
+            </label>
+            <input type="range" id="ladderBase" min="1" max="8" step="1" value="1" />
+          </div>
+
+          <div class="stat-line"><span>Height on wall (h):</span><strong id="ladderHeight">4.9 m</strong></div>
+          <div class="stat-line"><span>Ratio (h / a):</span><strong id="ladderRatio">4.9 : 1</strong></div>
+          <div id="ladderStatus" style="margin-top:10px; padding:10px 12px; border-radius:8px; font-weight:700;"></div>
         </div>
       </div>
     </section>
@@ -883,7 +849,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, proof animation, map tool, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, proof animation, ladder safety tool, and speed game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -1002,23 +968,25 @@
 
     // Animated Proof Without Words
     function startProofAnimation() {
-      document.getElementById('tri1').style.transform = 'translate(0px, 0px)';
-      document.getElementById('tri2').style.transform = 'translate(0px, 0px)';
-      document.getElementById('tri3').style.transform = 'translate(0px, 0px)';
-      document.getElementById('tri4').style.transform = 'translate(0px, 0px)';
+      document.getElementById('tri1').style.transform = 'translate(0px, 0px) scale(1)';
+      document.getElementById('tri2').style.transform = 'translate(0px, 0px) scale(1)';
+      document.getElementById('tri3').style.transform = 'translate(0px, 0px) scale(1)';
+      document.getElementById('tri4').style.transform = 'translate(0px, 0px) scale(1)';
       document.getElementById('proofInnerSquare').classList.add('visible');
       document.getElementById('proofAreaLabel').classList.add('visible');
-      document.getElementById('proofCaption').textContent = 'Proof complete: 4 triangles + inner square c² = (a + b)², so a² + b² = c²!';
+      document.getElementById('proofCaption').textContent =
+        'Proof complete: 4 triangles slide to the corners, leaving inner square c² = (a + b)² − 4·(ab/2) = a² + b²!';
     }
 
     function resetProofAnimation() {
-      document.getElementById('tri1').style.transform = 'translate(-4px, -4px)';
-      document.getElementById('tri2').style.transform = 'translate(4px, -4px)';
-      document.getElementById('tri3').style.transform = 'translate(4px, 4px)';
-      document.getElementById('tri4').style.transform = 'translate(-4px, 4px)';
+      document.getElementById('tri1').style.transform = 'translate(42px, 32px) scale(0.82)';
+      document.getElementById('tri2').style.transform = 'translate(-32px, 42px) scale(0.82)';
+      document.getElementById('tri3').style.transform = 'translate(-42px, -32px) scale(0.82)';
+      document.getElementById('tri4').style.transform = 'translate(32px, -42px) scale(0.82)';
       document.getElementById('proofInnerSquare').classList.remove('visible');
       document.getElementById('proofAreaLabel').classList.remove('visible');
-      document.getElementById('proofCaption').textContent = 'Initial state: 4 triangles + inner square c² = outer square (a + b)².';
+      document.getElementById('proofCaption').textContent =
+        'Click "Start Proof" to slide the 4 triangles into the corners and reveal c².';
     }
     resetProofAnimation();
 
@@ -1086,68 +1054,61 @@
     }
     updateTrainerDisplay();
 
-    // 5. Shortest Path on a Map (Page 6)
-    const rows = 6, cols = 8;
-    let startPos = { r: 4, c: 1 };
-    let endPos = { r: 1, c: 4 };
-    let mapMode = 'start';
+    // 5. Ladder Safety Lab (Page 6)
+    const ladderLen = document.getElementById('ladderLen');
+    const ladderBase = document.getElementById('ladderBase');
+    const ladderSvg = document.getElementById('ladderSvg');
 
-    function setMapMode(mode) {
-      mapMode = mode;
-    }
-
-    function resetMap() {
-      startPos = { r: 4, c: 1 };
-      endPos = { r: 1, c: 4 };
-      renderMap();
-    }
-
-    function renderMap() {
-      const grid = document.getElementById('mapGrid');
-      grid.innerHTML = '';
-
-      const minR = Math.min(startPos.r, endPos.r);
-      const maxR = Math.max(startPos.r, endPos.r);
-      const minC = Math.min(startPos.c, endPos.c);
-      const maxC = Math.max(startPos.c, endPos.c);
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const cell = document.createElement('button');
-          cell.className = 'map-cell';
-          if (r === startPos.r && c === startPos.c) {
-            cell.classList.add('start');
-            cell.textContent = 'A';
-          } else if (r === endPos.r && c === endPos.c) {
-            cell.classList.add('end');
-            cell.textContent = 'B';
-          } else if ((r === startPos.r && c >= minC && c <= maxC) || (c === endPos.c && r >= minR && r <= maxR)) {
-            cell.classList.add('path-street');
-            cell.textContent = '·';
-          }
-          cell.onclick = () => {
-            if (mapMode === 'start') startPos = { r, c };
-            else endPos = { r, c };
-            renderMap();
-          };
-          grid.appendChild(cell);
-        }
+    function updateLadderLab() {
+      const c = Number(ladderLen.value);
+      let a = Number(ladderBase.value);
+      if (a >= c) {
+        a = Math.max(1, c - 1);
+        ladderBase.value = a;
       }
 
-      const dx = Math.abs(endPos.c - startPos.c);
-      const dy = Math.abs(endPos.r - startPos.r);
-      const streetMeters = (dx + dy) * 100;
-      const directMeters = Math.hypot(dx, dy) * 100;
-      const savedMeters = Math.max(0, streetMeters - directMeters);
-      const savedPct = streetMeters > 0 ? ((savedMeters / streetMeters) * 100).toFixed(1) : '0.0';
+      const h = Math.sqrt(c * c - a * a);
+      const ratio = h / a;
 
-      document.getElementById('mapDx').textContent = dx;
-      document.getElementById('mapDy').textContent = dy;
-      document.getElementById('mapStreet').textContent = `${streetMeters} m`;
-      document.getElementById('mapDirect').textContent = `${directMeters.toFixed(0)} m`;
-      document.getElementById('mapSaved').textContent = `${savedMeters.toFixed(0)} m (${savedPct}%)`;
+      document.getElementById('ladderLenVal').textContent = `${c} m`;
+      document.getElementById('ladderBaseVal').textContent = `${a} m`;
+      document.getElementById('ladderHeight').textContent = `${h.toFixed(1)} m`;
+      document.getElementById('ladderRatio').textContent = `${ratio.toFixed(1)} : 1`;
+
+      const status = document.getElementById('ladderStatus');
+      if (ratio < 2.5) {
+        status.style.background = '#fef3c7';
+        status.style.color = '#92400e';
+        status.textContent = 'Too flat — base is too far from the wall.';
+      } else if (ratio > 5.5) {
+        status.style.background = '#fee2e2';
+        status.style.color = '#991b1b';
+        status.textContent = 'Too steep — risk of slipping backward.';
+      } else {
+        status.style.background = '#d1fae5';
+        status.style.color = '#065f46';
+        status.textContent = 'Good angle — close to the 4:1 safety rule.';
+      }
+
+      const wallX = 70;
+      const floorY = 220;
+      const scale = 18;
+      const topY = Math.max(25, floorY - h * scale);
+      const footX = Math.min(315, wallX + a * scale);
+
+      ladderSvg.innerHTML = `
+        <line x1="${wallX}" y1="20" x2="${wallX}" y2="${floorY}" stroke="#475569" stroke-width="6"/>
+        <line x1="25" y1="${floorY}" x2="325" y2="${floorY}" stroke="#475569" stroke-width="6"/>
+        <line x1="${wallX + 2}" y1="${topY}" x2="${footX}" y2="${floorY - 2}" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+        <text x="${wallX - 52}" y="${(topY + floorY) / 2}" font-size="13" font-weight="bold" fill="#2563eb">h=${h.toFixed(1)}m</text>
+        <text x="${(wallX + footX) / 2 - 16}" y="${floorY + 22}" font-size="13" font-weight="bold" fill="#10b981">a=${a}m</text>
+        <text x="${(wallX + footX) / 2 + 10}" y="${(topY + floorY) / 2 - 10}" font-size="13" font-weight="bold" fill="#d97706">c=${c}m</text>
+      `;
     }
-    renderMap();
+
+    ladderLen.addEventListener('input', updateLadderLab);
+    ladderBase.addEventListener('input', updateLadderLab);
+    updateLadderLab();
 
     // 6. 60-Second Speed Challenge (Page 7)
     let timerInterval = null;
