@@ -350,7 +350,7 @@
       padding: 8px 12px;
       margin-bottom: 8px;
       display: none;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .step-item.revealed {
@@ -437,13 +437,13 @@
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
     }
 
     .stat-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 0.98rem;
     }
 
@@ -581,8 +581,8 @@
         <h3>🗺️ Inside This E-book:</h3>
         <ul style="padding-left: 18px; margin-bottom: 0;">
           <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
-          <li><strong>Visual Proof:</strong> See why a² + b² = c² works without a single word.</li>
-          <li><strong>Real-World Practice:</strong> Check ladder safety and solve step-by-step problems.</li>
+          <li><strong>Visual Proof:</strong> See why a² + b² = c² works with an algebraic step-by-step proof.</li>
+          <li><strong>Real-World Practice:</strong> Check diagonal fit and solve step-by-step problems.</li>
           <li><strong>Speed Challenge:</strong> Test how fast you can solve right-triangle puzzles.</li>
         </ul>
       </div>
@@ -643,7 +643,7 @@
     <!-- PAGE 3: Interactive Lab + Animated Proof Without Words -->
     <section class="page" data-page="3">
       <h2>2. Interactive Lab & Animated Proof Without Words</h2>
-      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then run the animated rearrangement proof below.</p>
+      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then run the animated proof and reveal each algebraic step.</p>
 
       <div class="sim-layout">
         <div class="svg-stage">
@@ -679,20 +679,35 @@
         </div>
       </div>
 
-      <!-- Animated Proof Without Words -->
+      <!-- Animated Proof Without Words + Step-by-Step Algebraic Proof -->
       <div class="proof-panel">
         <div class="grid-2" style="align-items:center;">
           <div>
-            <span class="badge" style="background: var(--secondary);">Visual Rearrangement</span>
+            <span class="badge" style="background: var(--secondary);">Visual & Algebraic Proof</span>
             <h3>Animated Proof Without Words</h3>
             <p style="font-size:0.93rem;">Four identical right triangles sit inside a square of side <strong>(a + b)</strong>. Click <strong>Start Proof</strong> to slide them into the corners and reveal the tilted square of area <strong>c²</strong>.</p>
+
             <div class="btn-row">
               <button class="btn-sm" onclick="startProofAnimation()">▶ Start Proof</button>
               <button class="btn-ghost" onclick="resetProofAnimation()">↺ Reset</button>
             </div>
+
             <p id="proofCaption" style="margin-top:10px; font-size:0.9rem; font-weight:600; color:var(--primary-dark);">
               Click "Start Proof" to slide the 4 triangles into the corners and reveal c².
             </p>
+
+            <ul class="step-list" id="proofSteps">
+              <li class="step-item"><strong>1. Outer square area:</strong> (a + b)² = a² + 2ab + b²</li>
+              <li class="step-item"><strong>2. Four right triangles:</strong> 4 × (½ab) = 2ab</li>
+              <li class="step-item"><strong>3. Subtract triangles:</strong> c² = (a + b)² − 4(½ab) = a² + 2ab + b² − 2ab</li>
+              <li class="step-item final-answer"><strong>4. Conclusion:</strong> c² = a² + b²</li>
+            </ul>
+
+            <div class="btn-row">
+              <button class="btn-sm" id="proofNextBtn" onclick="revealNextStep('proof', 4)">Next Proof Step</button>
+              <button class="btn-ghost" onclick="revealAllSteps('proof', 4)">Show All Steps</button>
+              <button class="btn-ghost" onclick="resetSteps('proof', 4)">Hide Steps</button>
+            </div>
           </div>
 
           <div class="svg-stage" style="min-height:250px;">
@@ -791,36 +806,50 @@
       </div>
     </section>
 
-    <!-- PAGE 6: Ladder Safety Lab (No derivatives) -->
+    <!-- PAGE 6: Diagonal Fit Checker (Different from Page 3) -->
     <section class="page" data-page="6">
-      <h2>5. Ladder Safety Lab</h2>
-      <p>Adjust the ladder length and distance from the wall. Using <strong>h = √(c² − a²)</strong>, check how high it reaches and whether the angle follows the 4 : 1 safety rule.</p>
+      <h2>5. Diagonal Fit Checker</h2>
+      <p>Will a TV, frame, or board fit through a doorway or opening? Enter width and height to calculate the diagonal using <strong>d = √(w² + h²)</strong>.</p>
 
-      <div class="sim-layout">
-        <div class="svg-stage" style="min-height:280px;">
-          <svg id="ladderSvg" width="340" height="260" viewBox="0 0 340 260"></svg>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Quick Presets</h3>
+          <div class="preset-row">
+            <button class="preset-btn" onclick="setDiagPreset(80, 60, 110)">40" TV vs 110 cm gap</button>
+            <button class="preset-btn" onclick="setDiagPreset(120, 70, 130)">55" Frame vs 130 cm gap</button>
+            <button class="preset-btn" onclick="setDiagPreset(90, 90, 120)">Square Board vs 120 cm</button>
+          </div>
+
+          <div class="slider-group">
+            <label for="diagW"><span>Width w (cm):</span></label>
+            <input type="number" id="diagW" value="80" min="10" max="300"
+                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+
+          <div class="slider-group">
+            <label for="diagH"><span>Height h (cm):</span></label>
+            <input type="number" id="diagH" value="60" min="10" max="300"
+                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+
+          <div class="slider-group">
+            <label for="diagLimit"><span>Available opening / space (cm):</span></label>
+            <input type="number" id="diagLimit" value="110" min="10" max="400"
+                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
+          </div>
+
+          <button class="btn-sm" onclick="checkDiagonalFit()">Calculate & Check</button>
         </div>
 
         <div class="stats-card">
-          <div class="slider-group">
-            <label for="ladderLen">
-              <span>Ladder length (c):</span>
-              <span id="ladderLenVal">5 m</span>
-            </label>
-            <input type="range" id="ladderLen" min="3" max="10" step="1" value="5" />
+          <h3>Result</h3>
+          <div class="stat-line"><span>Formula:</span><strong>√(w² + h²)</strong></div>
+          <div class="stat-line"><span>Diagonal length:</span><strong id="diagValue">100.0 cm</strong></div>
+          <div class="stat-line"><span>Approx. in inches:</span><strong id="diagInch">39.4 in</strong></div>
+          <div id="diagVerdict"
+               style="margin-top:12px; padding:12px; border-radius:10px; font-weight:700; background:#d1fae5; color:#065f46;">
+            Fits! 100.0 cm ≤ 110 cm.
           </div>
-
-          <div class="slider-group">
-            <label for="ladderBase">
-              <span>Distance from wall (a):</span>
-              <span id="ladderBaseVal">1 m</span>
-            </label>
-            <input type="range" id="ladderBase" min="1" max="8" step="1" value="1" />
-          </div>
-
-          <div class="stat-line"><span>Height on wall (h):</span><strong id="ladderHeight">4.9 m</strong></div>
-          <div class="stat-line"><span>Ratio (h / a):</span><strong id="ladderRatio">4.9 : 1</strong></div>
-          <div id="ladderStatus" style="margin-top:10px; padding:10px 12px; border-radius:8px; font-weight:700;"></div>
         </div>
       </div>
     </section>
@@ -849,7 +878,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, proof animation, ladder safety tool, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, proof animation, diagonal checker, and speed game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -975,7 +1004,8 @@
       document.getElementById('proofInnerSquare').classList.add('visible');
       document.getElementById('proofAreaLabel').classList.add('visible');
       document.getElementById('proofCaption').textContent =
-        'Proof complete: 4 triangles slide to the corners, leaving inner square c² = (a + b)² − 4·(ab/2) = a² + b²!';
+        'Proof complete: (a + b)² − 4(½ab) = a² + 2ab + b² − 2ab = a² + b² = c².';
+      revealAllSteps('proof', 4);
     }
 
     function resetProofAnimation() {
@@ -990,8 +1020,8 @@
     }
     resetProofAnimation();
 
-    // 3. Progressive Step Reveal (Pages 4 & 5)
-    const stepState = { ex1: 0, ex2: 0, ex3: 0 };
+    // 3. Progressive Step Reveal (Proof, Pages 4 & 5)
+    const stepState = { proof: 0, ex1: 0, ex2: 0, ex3: 0 };
 
     function renderSteps(key, total) {
       const items = document.querySelectorAll(`#${key}Steps .step-item`);
@@ -1054,61 +1084,37 @@
     }
     updateTrainerDisplay();
 
-    // 5. Ladder Safety Lab (Page 6)
-    const ladderLen = document.getElementById('ladderLen');
-    const ladderBase = document.getElementById('ladderBase');
-    const ladderSvg = document.getElementById('ladderSvg');
-
-    function updateLadderLab() {
-      const c = Number(ladderLen.value);
-      let a = Number(ladderBase.value);
-      if (a >= c) {
-        a = Math.max(1, c - 1);
-        ladderBase.value = a;
-      }
-
-      const h = Math.sqrt(c * c - a * a);
-      const ratio = h / a;
-
-      document.getElementById('ladderLenVal').textContent = `${c} m`;
-      document.getElementById('ladderBaseVal').textContent = `${a} m`;
-      document.getElementById('ladderHeight').textContent = `${h.toFixed(1)} m`;
-      document.getElementById('ladderRatio').textContent = `${ratio.toFixed(1)} : 1`;
-
-      const status = document.getElementById('ladderStatus');
-      if (ratio < 2.5) {
-        status.style.background = '#fef3c7';
-        status.style.color = '#92400e';
-        status.textContent = 'Too flat — base is too far from the wall.';
-      } else if (ratio > 5.5) {
-        status.style.background = '#fee2e2';
-        status.style.color = '#991b1b';
-        status.textContent = 'Too steep — risk of slipping backward.';
-      } else {
-        status.style.background = '#d1fae5';
-        status.style.color = '#065f46';
-        status.textContent = 'Good angle — close to the 4:1 safety rule.';
-      }
-
-      const wallX = 70;
-      const floorY = 220;
-      const scale = 18;
-      const topY = Math.max(25, floorY - h * scale);
-      const footX = Math.min(315, wallX + a * scale);
-
-      ladderSvg.innerHTML = `
-        <line x1="${wallX}" y1="20" x2="${wallX}" y2="${floorY}" stroke="#475569" stroke-width="6"/>
-        <line x1="25" y1="${floorY}" x2="325" y2="${floorY}" stroke="#475569" stroke-width="6"/>
-        <line x1="${wallX + 2}" y1="${topY}" x2="${footX}" y2="${floorY - 2}" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
-        <text x="${wallX - 52}" y="${(topY + floorY) / 2}" font-size="13" font-weight="bold" fill="#2563eb">h=${h.toFixed(1)}m</text>
-        <text x="${(wallX + footX) / 2 - 16}" y="${floorY + 22}" font-size="13" font-weight="bold" fill="#10b981">a=${a}m</text>
-        <text x="${(wallX + footX) / 2 + 10}" y="${(topY + floorY) / 2 - 10}" font-size="13" font-weight="bold" fill="#d97706">c=${c}m</text>
-      `;
+    // 5. Diagonal Fit Checker (Page 6)
+    function setDiagPreset(w, h, limit) {
+      document.getElementById('diagW').value = w;
+      document.getElementById('diagH').value = h;
+      document.getElementById('diagLimit').value = limit;
+      checkDiagonalFit();
     }
 
-    ladderLen.addEventListener('input', updateLadderLab);
-    ladderBase.addEventListener('input', updateLadderLab);
-    updateLadderLab();
+    function checkDiagonalFit() {
+      const w = Math.max(1, Number(document.getElementById('diagW').value) || 0);
+      const h = Math.max(1, Number(document.getElementById('diagH').value) || 0);
+      const limit = Math.max(1, Number(document.getElementById('diagLimit').value) || 0);
+
+      const d = Math.hypot(w, h);
+      const inches = d / 2.54;
+
+      document.getElementById('diagValue').textContent = `${d.toFixed(1)} cm`;
+      document.getElementById('diagInch').textContent = `${inches.toFixed(1)} in`;
+
+      const verdict = document.getElementById('diagVerdict');
+      if (d <= limit) {
+        verdict.style.background = '#d1fae5';
+        verdict.style.color = '#065f46';
+        verdict.textContent = `Fits! ${d.toFixed(1)} cm ≤ ${limit} cm.`;
+      } else {
+        verdict.style.background = '#fee2e2';
+        verdict.style.color = '#991b1b';
+        verdict.textContent = `Too wide: ${d.toFixed(1)} cm > ${limit} cm.`;
+      }
+    }
+    checkDiagonalFit();
 
     // 6. 60-Second Speed Challenge (Page 7)
     let timerInterval = null;
