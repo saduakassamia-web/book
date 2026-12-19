@@ -39,14 +39,14 @@
 
     .ebook-container {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       background: var(--card);
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: 660px;
+      min-height: 670px;
     }
 
     /* Header & Progress */
@@ -83,7 +83,7 @@
     .progress-fill {
       height: 100%;
       background: var(--accent);
-      width: 16.66%;
+      width: 14.28%;
       transition: width 0.35s ease;
     }
 
@@ -91,6 +91,7 @@
     .page-dots {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 12px;
       background: #f8fafc;
@@ -228,7 +229,7 @@
       border: 0;
     }
 
-    /* Simulator */
+    /* Simulator & Proof */
     .sim-layout {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -244,7 +245,7 @@
       justify-content: center;
       align-items: center;
       padding: 12px;
-      min-height: 290px;
+      min-height: 300px;
     }
 
     .slider-group {
@@ -312,7 +313,28 @@
       font-size: 0.96rem;
     }
 
-    /* Step-by-step progressive reveal */
+    .proof-panel {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .proof-tri {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .proof-inner-sq {
+      opacity: 0;
+      transition: opacity 0.7s ease 0.45s;
+    }
+
+    .proof-inner-sq.visible {
+      opacity: 1;
+    }
+
+    /* Step-by-step */
     .step-list {
       list-style: none;
       margin: 10px 0 14px;
@@ -352,9 +374,9 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
@@ -373,9 +395,9 @@
       background: #e2e8f0;
       color: var(--text);
       border: none;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -384,7 +406,7 @@
       background: #cbd5e1;
     }
 
-    /* Right-triangle Trainer */
+    /* Trainer */
     .trainer-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -408,56 +430,133 @@
       display: none;
     }
 
-    /* Quiz */
-    .quiz-item {
+    /* Map Grid (Page 6) */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      background: #cbd5e1;
+      padding: 6px;
+      border-radius: 12px;
+      max-width: 440px;
+    }
+
+    .map-cell {
+      aspect-ratio: 1;
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
-      margin-bottom: 12px;
-    }
-
-    .quiz-q {
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .quiz-options label {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, background 0.15s;
     }
 
-    .btn-primary {
+    .map-cell:hover {
+      transform: scale(1.05);
+      background: #dbeafe;
+    }
+
+    .map-cell.start {
       background: var(--primary);
       color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    .map-cell.end {
+      background: var(--success);
+      color: #fff;
     }
 
-    .quiz-result {
-      margin-top: 12px;
+    .map-cell.path-street {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .stats-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    /* Speed Challenge (Page 7) */
+    .challenge-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--secondary);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
       font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 8px;
-      display: none;
+    }
+
+    .challenge-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .challenge-q {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto 14px;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .badge-award {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
     /* Footer Navigation */
@@ -491,7 +590,7 @@
       background: var(--primary);
     }
 
-    @media (max-width: 740px) {
+    @media (max-width: 760px) {
       .grid-2, .sim-layout {
         grid-template-columns: 1fr;
       }
@@ -507,7 +606,7 @@
     <!-- Header -->
     <div class="ebook-header">
       <div class="ebook-title">📐 MULTIMEDIA FOR MATHEMATICS | Interactive Mini E-book</div>
-      <div class="page-indicator" id="pageIndicator">Page 1 / 6</div>
+      <div class="page-indicator" id="pageIndicator">Page 1 / 7</div>
     </div>
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
@@ -522,23 +621,26 @@
       <h1>The Pythagorean Theorem: Inside a Right Triangle</h1>
       <div class="hero-box">
         <h3>🎯 Learning Objective:</h3>
-        <p>Understand the relationship between the sides of a right triangle, explore Pythagorean triples, and apply the theorem to real-world problems.</p>
+        <p>Understand the relationship between the sides of a right triangle, watch a proof without words, explore shortest routes on a map, and test your speed.</p>
         <p style="margin-bottom:0;"><strong>💡 Fun Fact:</strong> Sets of whole numbers that form a right triangle (such as 3, 4, and 5) have been used in construction and surveying since antiquity.</p>
       </div>
 
       <h3>🎥 Video Lesson (YouTube)</h3>
-      <p>Watch our full video walkthrough below (replace the embed URL with your group's YouTube video link):</p>
+      <p>Watch our full video lesson below:</p>
       <div class="video-wrapper">
         <iframe
-          src="https://www.youtube.com/embed/YompsDlEdtc"
+          src="https://www.youtube.com/embed/Z17lHbFzEII"
           title="Pythagorean Theorem Video Lesson"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
+        Direct link: <a href="https://youtu.be/Z17lHbFzEII" target="_blank" style="color: var(--primary);">Watch on YouTube ↗</a>
+      </p>
     </section>
 
-    <!-- PAGE 2: Theory -->
+    <!-- PAGE 2: Core Theory -->
     <section class="page" data-page="2">
       <h2>1. Core Theory & Formula</h2>
       <p>A <strong>right triangle</strong> is a triangle with one 90° (right) angle.</p>
@@ -576,14 +678,14 @@
       </div>
     </section>
 
-    <!-- PAGE 3: Interactive Simulator + Pythagorean Triple Finder -->
+    <!-- PAGE 3: Interactive Lab + Animated Proof Without Words -->
     <section class="page" data-page="3">
-      <h2>2. Interactive Lab: Squares & Pythagorean Triples</h2>
-      <p>Adjust the legs to compare the areas of the squares. Whenever <strong>c</strong> is a whole number, you have found a <strong>Pythagorean triple</strong>!</p>
+      <h2>2. Interactive Lab & Animated Proof Without Words</h2>
+      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then run the animated rearrangement proof below.</p>
 
       <div class="sim-layout">
         <div class="svg-stage">
-          <svg id="pythagorasSvg" width="340" height="310" viewBox="0 0 340 310"></svg>
+          <svg id="pythagorasSvg" width="340" height="300" viewBox="0 0 340 300"></svg>
         </div>
 
         <div>
@@ -611,8 +713,51 @@
           </div>
 
           <div class="triple-banner" id="tripleBanner"></div>
-
           <div class="calc-readout" id="calcReadout"></div>
+        </div>
+      </div>
+
+      <!-- Animated Proof Without Words -->
+      <div class="proof-panel">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="badge" style="background: var(--secondary);">Visual Rearrangement</span>
+            <h3>Animated Proof Without Words</h3>
+            <p style="font-size:0.93rem;">Four identical right triangles (legs <em>a</em>, <em>b</em> and hypotenuse <em>c</em>) sit inside a square of side <strong>(a + b)</strong>. Click <strong>Start Proof</strong> to slide them into the corners and reveal the tilted square of area <strong>c²</strong>.</p>
+            <div class="btn-row">
+              <button class="btn-sm" onclick="startProofAnimation()">▶ Start Proof</button>
+              <button class="btn-ghost" onclick="resetProofAnimation()">↺ Reset</button>
+            </div>
+            <p id="proofCaption" style="margin-top:10px; font-size:0.9rem; font-weight:600; color:var(--primary-dark);">
+              Initial state: 4 triangles + inner square c² = outer square (a + b)².
+            </p>
+          </div>
+
+          <div class="svg-stage" style="min-height:250px;">
+            <svg id="proofSvg" width="240" height="240" viewBox="0 0 240 240">
+              <!-- Outer square (a + b) = 180 (a=60, b=120) -->
+              <rect x="30" y="30" width="180" height="180" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
+              <!-- Tilted inner square c^2 (revealed on proof) -->
+              <polygon id="proofInnerSquare" class="proof-inner-sq"
+                       points="90,30 210,90 150,210 30,150"
+                       fill="rgba(245, 158, 11, 0.35)" stroke="#d97706" stroke-width="2.5"/>
+              <text id="proofAreaLabel" class="proof-inner-sq" x="120" y="126" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e">c²</text>
+
+              <!-- 4 congruent triangles (shifted outward initially, sliding to corners) -->
+              <g id="tri1" class="proof-tri">
+                <polygon points="30,30 90,30 30,150" fill="rgba(37, 99, 235, 0.75)" stroke="#1e3a8a" stroke-width="1.5"/>
+              </g>
+              <g id="tri2" class="proof-tri">
+                <polygon points="90,30 210,30 210,90" fill="rgba(16, 185, 129, 0.75)" stroke="#065f46" stroke-width="1.5"/>
+              </g>
+              <g id="tri3" class="proof-tri">
+                <polygon points="210,90 210,210 150,210" fill="rgba(37, 99, 235, 0.75)" stroke="#1e3a8a" stroke-width="1.5"/>
+              </g>
+              <g id="tri4" class="proof-tri">
+                <polygon points="150,210 30,210 30,150" fill="rgba(16, 185, 129, 0.75)" stroke="#065f46" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -623,17 +768,14 @@
       <p>Try solving each problem on your own first, then reveal the steps one by one.</p>
 
       <div class="grid-2">
-        <!-- Example 1 -->
         <div class="card">
           <span class="badge">Example 1 • Find the Hypotenuse</span>
           <p>A right triangle has legs <strong>a = 5 cm</strong> and <strong>b = 12 cm</strong>. Find the hypotenuse.</p>
-
           <ul class="step-list" id="ex1Steps">
             <li class="step-item"><strong>Step 1:</strong> Write the formula: c² = a² + b²</li>
             <li class="step-item"><strong>Step 2:</strong> Substitute values: c² = 5² + 12² = 25 + 144 = 169</li>
             <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> c = √169 = 13 cm</li>
           </ul>
-
           <div class="btn-row">
             <button class="btn-sm" id="ex1NextBtn" onclick="revealNextStep('ex1', 3)">Reveal Next Step</button>
             <button class="btn-ghost" onclick="revealAllSteps('ex1', 3)">Show All</button>
@@ -641,17 +783,14 @@
           </div>
         </div>
 
-        <!-- Example 2 -->
         <div class="card">
           <span class="badge" style="background: var(--success);">Example 2 • Find a Missing Leg</span>
           <p>A right triangle has hypotenuse <strong>c = 10 cm</strong> and leg <strong>a = 6 cm</strong>. Find the other leg.</p>
-
           <ul class="step-list" id="ex2Steps">
             <li class="step-item"><strong>Step 1:</strong> Rearrange for a leg: b² = c² − a²</li>
             <li class="step-item"><strong>Step 2:</strong> Calculate: b² = 10² − 6² = 100 − 36 = 64</li>
             <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> b = √64 = 8 cm</li>
           </ul>
-
           <div class="btn-row">
             <button class="btn-sm" id="ex2NextBtn" onclick="revealNextStep('ex2', 3)">Reveal Next Step</button>
             <button class="btn-ghost" onclick="revealAllSteps('ex2', 3)">Show All</button>
@@ -661,20 +800,18 @@
       </div>
     </section>
 
-    <!-- PAGE 5: Practical Step Example + Right-Triangle Trainer -->
+    <!-- PAGE 5: Practical Step Example + Trainer -->
     <section class="page" data-page="5">
       <h2>4. Real-World Problem & "Is It a Right Triangle?" Trainer</h2>
 
       <div class="card">
         <span class="badge" style="background: var(--accent); color: #000;">Example 3 • Ladder Against a Wall</span>
         <p>A <strong>5 m</strong> ladder leans against a vertical wall with its base <strong>3 m</strong> away from the wall. How high up the wall does the top of the ladder reach?</p>
-
         <ul class="step-list" id="ex3Steps">
           <li class="step-item"><strong>Step 1:</strong> The ladder is the hypotenuse (c = 5 m), and the distance from the wall is one leg (b = 3 m).</li>
           <li class="step-item"><strong>Step 2:</strong> Solve for height squared: h² = 5² − 3² = 25 − 9 = 16.</li>
           <li class="step-item final-answer"><strong>Step 3 (Answer):</strong> h = √16 = 4 m high.</li>
         </ul>
-
         <div class="btn-row">
           <button class="btn-sm" id="ex3NextBtn" onclick="revealNextStep('ex3', 3)">Reveal Next Step</button>
           <button class="btn-ghost" onclick="revealAllSteps('ex3', 3)">Show All</button>
@@ -682,64 +819,72 @@
         </div>
       </div>
 
-      <!-- Interactive Right-Triangle Trainer -->
       <div class="trainer-box">
         <h3>⚡ Interactive Trainer: "Is It a Right Triangle?"</h3>
         <p style="margin-bottom:4px; font-size:0.92rem;">Does the square of the longest side equal the sum of the squares of the other two sides?</p>
         <div class="trainer-sides" id="trainerSides">Side lengths: 6, 8, 10</div>
-
         <div class="btn-row">
           <button class="btn-sm" onclick="answerTrainer(true)">✓ Right Triangle</button>
           <button class="btn-sm" style="background: var(--danger);" onclick="answerTrainer(false)">✕ Not a Right Triangle</button>
           <button class="btn-ghost" onclick="nextTrainerCase()">Next Triangle →</button>
         </div>
-
         <div class="trainer-feedback" id="trainerFeedback"></div>
       </div>
     </section>
 
-    <!-- PAGE 6: Quiz & References -->
+    <!-- PAGE 6: Shortest Path on a Map -->
     <section class="page" data-page="6">
-      <h2>5. Knowledge Check Quiz & References</h2>
+      <h2>5. Shortest Path on a Map</h2>
+      <p>Click any cell on the 8×6 city grid to move <strong>Start (A)</strong> or <strong>Finish (B)</strong>. Compare walking along the streets (<em>|Δx| + |Δy|</em>) versus a straight diagonal shortcut (<em>√(Δx² + Δy²)</em>).</p>
 
-      <div id="quizContainer">
-        <div class="quiz-item">
-          <div class="quiz-q">1. Which equation represents the Pythagorean Theorem?</div>
-          <div class="quiz-options">
-            <label><input type="radio" name="q1" value="a"> a + b = c</label>
-            <label><input type="radio" name="q1" value="b"> c² = a² + b²</label>
-            <label><input type="radio" name="q1" value="c"> c² = a² − b²</label>
+      <div class="sim-layout">
+        <div>
+          <div class="map-grid" id="mapGrid"></div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-sm" id="modeStartBtn" onclick="setMapMode('start')">Move Start (A)</button>
+            <button class="btn-sm" style="background:var(--success);" id="modeEndBtn" onclick="setMapMode('end')">Move Finish (B)</button>
+            <button class="btn-ghost" onclick="resetMap()">Reset Points</button>
           </div>
         </div>
 
-        <div class="quiz-item">
-          <div class="quiz-q">2. A right triangle has legs of length 6 and 8. What is the hypotenuse?</div>
-          <div class="quiz-options">
-            <label><input type="radio" name="q2" value="a"> 10</label>
-            <label><input type="radio" name="q2" value="b"> 14</label>
-            <label><input type="radio" name="q2" value="c"> 12</label>
-          </div>
+        <div class="stats-card">
+          <h3>Route Comparison (1 block = 100 m)</h3>
+          <div class="stat-line"><span>Horizontal blocks (Δx):</span><strong id="mapDx">3</strong></div>
+          <div class="stat-line"><span>Vertical blocks (Δy):</span><strong id="mapDy">4</strong></div>
+          <hr style="margin:10px 0; border:0; border-top:1px solid #bfdbfe;">
+          <div class="stat-line"><span>Street path (Δx + Δy):</span><strong id="mapStreet">700 m</strong></div>
+          <div class="stat-line"><span>Straight path (√(Δx²+Δy²)):</span><strong id="mapDirect" style="color:var(--primary-dark);">500 m</strong></div>
+          <div class="stat-line"><span>Distance saved:</span><strong id="mapSaved" style="color:var(--success);">200 m (28.6%)</strong></div>
         </div>
+      </div>
+    </section>
 
-        <div class="quiz-item">
-          <div class="quiz-q">3. Which set of numbers forms a Pythagorean triple?</div>
-          <div class="quiz-options">
-            <label><input type="radio" name="q3" value="a"> 3, 4, 5</label>
-            <label><input type="radio" name="q3" value="b"> 5, 6, 7</label>
-            <label><input type="radio" name="q3" value="c"> 2, 4, 5</label>
-          </div>
+    <!-- PAGE 7: 60-Second Speed Challenge & Sources -->
+    <section class="page" data-page="7">
+      <h2>6. 60-Second Speed Challenge & Sources</h2>
+
+      <div class="challenge-hud">
+        <div><strong>⏱ Time:</strong> <span class="hud-pill" id="timerDisplay">60s</span></div>
+        <div><strong>⭐ Score:</strong> <span class="hud-pill" id="scoreDisplay">0</span></div>
+        <div><strong>🔥 Streak:</strong> <span class="hud-pill" id="streakDisplay">0</span></div>
+      </div>
+
+      <div class="challenge-card">
+        <div class="challenge-q" id="challengeQuestion">Ready to beat the clock?</div>
+        <div class="options-grid" id="challengeOptions"></div>
+        <div id="challengeStatus" style="font-weight:600; min-height:24px; margin-top:8px;"></div>
+        <div id="challengeBadge"></div>
+        <div class="btn-row" style="justify-content:center; margin-top:14px;">
+          <button class="btn-primary" id="startChallengeBtn" onclick="startSpeedChallenge()">Start 60s Challenge</button>
         </div>
-
-        <button class="btn-primary" onclick="checkQuiz()">Check Answers</button>
-        <div class="quiz-result" id="quizResult"></div>
       </div>
 
       <div class="card" style="margin-top: 18px; font-size: 0.88rem;">
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive visualizations and trainers: Built with HTML5, SVG, and JavaScript.</li>
-          <li>Group Video Lesson: <a href="https://www.youtube.com/" target="_blank">YouTube Link</a></li>
+          <li>Interactive labs, proof animation, map tool, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
     </section>
@@ -753,9 +898,9 @@
   </div>
 
   <script>
-    // 1. Page Navigation
+    // 1. Page Navigation (7 pages)
     let currentPage = 1;
-    const totalPages = 6;
+    const totalPages = 7;
     const pages = document.querySelectorAll('.page');
     const pageIndicator = document.getElementById('pageIndicator');
     const progressFill = document.getElementById('progressFill');
@@ -791,7 +936,7 @@
       if (e.key === 'ArrowLeft') changePage(-1);
     });
 
-    // 2. Interactive Simulator & Pythagorean Triple Finder (Page 3)
+    // 2. Interactive Simulator (Page 3)
     const sliderA = document.getElementById('sliderA');
     const sliderB = document.getElementById('sliderB');
     const valA = document.getElementById('valA');
@@ -819,7 +964,7 @@
 
       if (isIntegerC) {
         tripleBanner.className = 'triple-banner show';
-        tripleBanner.textContent = `🎉 Pythagorean Triple Found! (${a}, ${b}, ${c}) — all three sides are whole numbers!`;
+        tripleBanner.textContent = `🎉 Pythagorean Triple Found! (${a}, ${b}, ${c})`;
       } else {
         tripleBanner.className = 'triple-banner';
         tripleBanner.textContent = '';
@@ -833,27 +978,21 @@
         <div><strong>Hypotenuse c</strong> = √${c2} ${isIntegerC ? '=' : '≈'} <span style="color:#dc2626;font-weight:700;">${cDisplay}</span></div>
       `;
 
-      const scale = Math.min(14, 150 / Math.max(a, b));
+      const scale = Math.min(14, 145 / Math.max(a, b));
       const originX = 125;
-      const originY = 175;
+      const originY = 170;
       const lenA = a * scale;
       const lenB = b * scale;
-
-      const x1 = originX, y1 = originY - lenA;
-      const x2 = originX, y2 = originY;
-      const x3 = originX + lenB, y3 = originY;
 
       svg.innerHTML = `
         <rect x="${originX - lenA}" y="${originY - lenA}" width="${lenA}" height="${lenA}"
               fill="rgba(37, 99, 235, 0.2)" stroke="#2563eb" stroke-width="2"/>
         <text x="${originX - lenA / 2}" y="${originY - lenA / 2 + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">a²=${a*a}</text>
-
         <rect x="${originX}" y="${originY}" width="${lenB}" height="${lenB}"
               fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
         <text x="${originX + lenB / 2}" y="${originY + lenB / 2 + 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">b²=${b*b}</text>
-
-        <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
-        <text x="${(x1 + x3) / 2 + 12}" y="${(y1 + y3) / 2 - 8}" font-size="12" font-weight="bold" fill="#dc2626">c = ${cDisplay}</text>
+        <polygon points="${originX},${originY - lenA} ${originX},${originY} ${originX + lenB},${originY}" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="${originX + lenB / 2 + 12}" y="${originY - lenA / 2 - 8}" font-size="12" font-weight="bold" fill="#dc2626">c = ${cDisplay}</text>
       `;
     }
 
@@ -861,14 +1000,34 @@
     sliderB.addEventListener('input', updateSimulator);
     updateSimulator();
 
+    // Animated Proof Without Words
+    function startProofAnimation() {
+      document.getElementById('tri1').style.transform = 'translate(0px, 0px)';
+      document.getElementById('tri2').style.transform = 'translate(0px, 0px)';
+      document.getElementById('tri3').style.transform = 'translate(0px, 0px)';
+      document.getElementById('tri4').style.transform = 'translate(0px, 0px)';
+      document.getElementById('proofInnerSquare').classList.add('visible');
+      document.getElementById('proofAreaLabel').classList.add('visible');
+      document.getElementById('proofCaption').textContent = 'Proof complete: 4 triangles + inner square c² = (a + b)², so a² + b² = c²!';
+    }
+
+    function resetProofAnimation() {
+      document.getElementById('tri1').style.transform = 'translate(-4px, -4px)';
+      document.getElementById('tri2').style.transform = 'translate(4px, -4px)';
+      document.getElementById('tri3').style.transform = 'translate(4px, 4px)';
+      document.getElementById('tri4').style.transform = 'translate(-4px, 4px)';
+      document.getElementById('proofInnerSquare').classList.remove('visible');
+      document.getElementById('proofAreaLabel').classList.remove('visible');
+      document.getElementById('proofCaption').textContent = 'Initial state: 4 triangles + inner square c² = outer square (a + b)².';
+    }
+    resetProofAnimation();
+
     // 3. Progressive Step Reveal (Pages 4 & 5)
     const stepState = { ex1: 0, ex2: 0, ex3: 0 };
 
     function renderSteps(key, total) {
       const items = document.querySelectorAll(`#${key}Steps .step-item`);
-      items.forEach((el, idx) => {
-        el.classList.toggle('revealed', idx < stepState[key]);
-      });
+      items.forEach((el, idx) => el.classList.toggle('revealed', idx < stepState[key]));
       const nextBtn = document.getElementById(`${key}NextBtn`);
       if (nextBtn) nextBtn.disabled = stepState[key] >= total;
     }
@@ -890,38 +1049,34 @@
       renderSteps(key, total);
     }
 
-    // 4. "Is It a Right Triangle?" Trainer (Page 5)
+    // 4. Trainer (Page 5)
     const trainerCases = [
-      { sides: [6, 8, 10], isRight: true, note: "6² + 8² = 36 + 64 = 100 and 10² = 100. It holds!" },
-      { sides: [4, 5, 7], isRight: false, note: "4² + 5² = 16 + 25 = 41, while 7² = 49. Since 41 ≠ 49, it is not a right triangle." },
-      { sides: [5, 12, 13], isRight: true, note: "5² + 12² = 25 + 144 = 169 and 13² = 169. Right triangle!" },
-      { sides: [7, 8, 11], isRight: false, note: "7² + 8² = 49 + 64 = 113, while 11² = 121. The equation does not hold." },
-      { sides: [9, 12, 15], isRight: true, note: "9² + 12² = 81 + 144 = 225 and 15² = 225. Right triangle!" }
+      { sides: [6, 8, 10], isRight: true, note: "6² + 8² = 36 + 64 = 100 = 10²." },
+      { sides: [4, 5, 7], isRight: false, note: "4² + 5² = 41 ≠ 49 (7²)." },
+      { sides: [5, 12, 13], isRight: true, note: "5² + 12² = 25 + 144 = 169 = 13²." },
+      { sides: [7, 8, 11], isRight: false, note: "7² + 8² = 113 ≠ 121 (11²)." },
+      { sides: [9, 12, 15], isRight: true, note: "9² + 12² = 81 + 144 = 225 = 15²." }
     ];
-
     let trainerIndex = 0;
-    const trainerSidesEl = document.getElementById('trainerSides');
-    const trainerFeedbackEl = document.getElementById('trainerFeedback');
 
     function updateTrainerDisplay() {
-      const current = trainerCases[trainerIndex];
-      trainerSidesEl.textContent = `Side lengths: ${current.sides.join(', ')}`;
-      trainerFeedbackEl.style.display = 'none';
-      trainerFeedbackEl.textContent = '';
+      const cur = trainerCases[trainerIndex];
+      document.getElementById('trainerSides').textContent = `Side lengths: ${cur.sides.join(', ')}`;
+      document.getElementById('trainerFeedback').style.display = 'none';
     }
 
-    function answerTrainer(userChoice) {
-      const current = trainerCases[trainerIndex];
-      const isCorrect = userChoice === current.isRight;
-      trainerFeedbackEl.style.display = 'block';
-      if (isCorrect) {
-        trainerFeedbackEl.style.background = '#d1fae5';
-        trainerFeedbackEl.style.color = '#065f46';
-        trainerFeedbackEl.textContent = `Correct! ${current.note}`;
+    function answerTrainer(choice) {
+      const cur = trainerCases[trainerIndex];
+      const fb = document.getElementById('trainerFeedback');
+      fb.style.display = 'block';
+      if (choice === cur.isRight) {
+        fb.style.background = '#d1fae5';
+        fb.style.color = '#065f46';
+        fb.textContent = `Correct! ${cur.note}`;
       } else {
-        trainerFeedbackEl.style.background = '#fee2e2';
-        trainerFeedbackEl.style.color = '#991b1b';
-        trainerFeedbackEl.textContent = `Not quite. ${current.note}`;
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `Not quite. ${cur.note}`;
       }
     }
 
@@ -929,28 +1084,146 @@
       trainerIndex = (trainerIndex + 1) % trainerCases.length;
       updateTrainerDisplay();
     }
-
     updateTrainerDisplay();
 
-    // 5. Quiz Check (Page 6)
-    function checkQuiz() {
-      const answers = { q1: 'b', q2: 'a', q3: 'a' };
-      let score = 0;
-      for (let q in answers) {
-        const selected = document.querySelector(`input[name="${q}"]:checked`);
-        if (selected && selected.value === answers[q]) score++;
+    // 5. Shortest Path on a Map (Page 6)
+    const rows = 6, cols = 8;
+    let startPos = { r: 4, c: 1 };
+    let endPos = { r: 1, c: 4 };
+    let mapMode = 'start';
+
+    function setMapMode(mode) {
+      mapMode = mode;
+    }
+
+    function resetMap() {
+      startPos = { r: 4, c: 1 };
+      endPos = { r: 1, c: 4 };
+      renderMap();
+    }
+
+    function renderMap() {
+      const grid = document.getElementById('mapGrid');
+      grid.innerHTML = '';
+
+      const minR = Math.min(startPos.r, endPos.r);
+      const maxR = Math.max(startPos.r, endPos.r);
+      const minC = Math.min(startPos.c, endPos.c);
+      const maxC = Math.max(startPos.c, endPos.c);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cell = document.createElement('button');
+          cell.className = 'map-cell';
+          if (r === startPos.r && c === startPos.c) {
+            cell.classList.add('start');
+            cell.textContent = 'A';
+          } else if (r === endPos.r && c === endPos.c) {
+            cell.classList.add('end');
+            cell.textContent = 'B';
+          } else if ((r === startPos.r && c >= minC && c <= maxC) || (c === endPos.c && r >= minR && r <= maxR)) {
+            cell.classList.add('path-street');
+            cell.textContent = '·';
+          }
+          cell.onclick = () => {
+            if (mapMode === 'start') startPos = { r, c };
+            else endPos = { r, c };
+            renderMap();
+          };
+          grid.appendChild(cell);
+        }
       }
-      const res = document.getElementById('quizResult');
-      res.style.display = 'block';
-      if (score === 3) {
-        res.style.background = '#d1fae5';
-        res.style.color = '#065f46';
-        res.textContent = `Great job! You got ${score} out of 3 right (100%).`;
+
+      const dx = Math.abs(endPos.c - startPos.c);
+      const dy = Math.abs(endPos.r - startPos.r);
+      const streetMeters = (dx + dy) * 100;
+      const directMeters = Math.hypot(dx, dy) * 100;
+      const savedMeters = Math.max(0, streetMeters - directMeters);
+      const savedPct = streetMeters > 0 ? ((savedMeters / streetMeters) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('mapDx').textContent = dx;
+      document.getElementById('mapDy').textContent = dy;
+      document.getElementById('mapStreet').textContent = `${streetMeters} m`;
+      document.getElementById('mapDirect').textContent = `${directMeters.toFixed(0)} m`;
+      document.getElementById('mapSaved').textContent = `${savedMeters.toFixed(0)} m (${savedPct}%)`;
+    }
+    renderMap();
+
+    // 6. 60-Second Speed Challenge (Page 7)
+    let timerInterval = null;
+    let timeLeft = 60;
+    let score = 0;
+    let streak = 0;
+    let currentAnswer = null;
+    let gameActive = false;
+
+    const speedBank = [
+      { q: "Legs 3 and 4 → Hypotenuse c = ?", ans: 5, opts: [5, 7, 6, 8] },
+      { q: "Legs 6 and 8 → Hypotenuse c = ?", ans: 10, opts: [10, 14, 12, 9] },
+      { q: "Legs 5 and 12 → Hypotenuse c = ?", ans: 13, opts: [13, 17, 15, 11] },
+      { q: "Hypotenuse 10, leg 6 → Other leg = ?", ans: 8, opts: [8, 4, 16, 7] },
+      { q: "Hypotenuse 13, leg 5 → Other leg = ?", ans: 12, opts: [12, 8, 18, 10] },
+      { q: "Legs 8 and 15 → Hypotenuse c = ?", ans: 17, opts: [17, 23, 19, 16] }
+    ];
+
+    function nextSpeedQuestion() {
+      const item = speedBank[Math.floor(Math.random() * speedBank.length)];
+      currentAnswer = item.ans;
+      document.getElementById('challengeQuestion').textContent = item.q;
+      const box = document.getElementById('challengeOptions');
+      box.innerHTML = '';
+      item.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => submitSpeedAnswer(opt);
+        box.appendChild(btn);
+      });
+    }
+
+    function submitSpeedAnswer(val) {
+      if (!gameActive) return;
+      const status = document.getElementById('challengeStatus');
+      if (val === currentAnswer) {
+        streak++;
+        score += 10 + (streak - 1) * 2;
+        status.style.color = '#065f46';
+        status.textContent = `✓ Correct! Streak: ${streak}`;
       } else {
-        res.style.background = '#fef3c7';
-        res.style.color = '#92400e';
-        res.textContent = `Score: ${score} out of 3. Review the lab and examples and try again.`;
+        streak = 0;
+        status.style.color = '#991b1b';
+        status.textContent = `✕ Answer was ${currentAnswer}`;
       }
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+      nextSpeedQuestion();
+    }
+
+    function startSpeedChallenge() {
+      clearInterval(timerInterval);
+      timeLeft = 60;
+      score = 0;
+      streak = 0;
+      gameActive = true;
+      document.getElementById('timerDisplay').textContent = '60s';
+      document.getElementById('scoreDisplay').textContent = '0';
+      document.getElementById('streakDisplay').textContent = '0';
+      document.getElementById('challengeBadge').innerHTML = '';
+      document.getElementById('challengeStatus').textContent = '';
+      document.getElementById('startChallengeBtn').textContent = 'Restart Challenge';
+      nextSpeedQuestion();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timerDisplay').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          gameActive = false;
+          document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+          const rank = score >= 60 ? '🏆 Pythagoras Master' : score >= 30 ? '⭐ Geometry Explorer' : '📘 Warm-Up Complete';
+          document.getElementById('challengeBadge').innerHTML = `<span class="badge-award">${rank} • Final Score: ${score}</span>`;
+        }
+      }, 1000);
     }
   </script>
 </body>
