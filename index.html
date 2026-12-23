@@ -321,21 +321,6 @@
       padding: 18px;
     }
 
-    .proof-tri {
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .proof-inner-sq {
-      opacity: 0;
-      transition: opacity 0.7s ease 0.45s;
-    }
-
-    .proof-inner-sq.visible {
-      opacity: 1;
-    }
-
     /* Step-by-step */
     .step-list {
       list-style: none;
@@ -432,19 +417,52 @@
       display: none;
     }
 
-    /* Stats Card (Page 6) */
-    .stats-card {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 18px;
+    /* Spot the Mistake (Page 6) */
+    .mistake-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    .stat-line {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.98rem;
+    .mistake-step {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mistake-step:hover {
+      background: #eff6ff;
+      transform: translateX(2px);
+    }
+
+    .mistake-step.wrong {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .mistake-step.right-spot {
+      border-left-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .mistake-feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     /* Speed Challenge (Page 7) */
@@ -581,8 +599,8 @@
         <h3>🗺️ Inside This E-book:</h3>
         <ul style="padding-left: 18px; margin-bottom: 0;">
           <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
-          <li><strong>Visual Proof:</strong> See why a² + b² = c² works with an algebraic step-by-step proof.</li>
-          <li><strong>Real-World Practice:</strong> Check diagonal fit and solve step-by-step problems.</li>
+          <li><strong>Visual Proof:</strong> Switch between a² + b² and c² with an algebraic step-by-step proof.</li>
+          <li><strong>Error Analysis & Practice:</strong> Spot common mistakes and solve step-by-step problems.</li>
           <li><strong>Speed Challenge:</strong> Test how fast you can solve right-triangle puzzles.</li>
         </ul>
       </div>
@@ -640,10 +658,10 @@
       </div>
     </section>
 
-    <!-- PAGE 3: Interactive Lab + Animated Proof Without Words -->
+    <!-- PAGE 3: Interactive Lab + Two-Square Animated Proof -->
     <section class="page" data-page="3">
-      <h2>2. Interactive Lab & Animated Proof Without Words</h2>
-      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then run the animated proof and reveal each algebraic step.</p>
+      <h2>2. Interactive Lab & Animated Proof</h2>
+      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then switch layouts in the proof below.</p>
 
       <div class="sim-layout">
         <div class="svg-stage">
@@ -679,28 +697,32 @@
         </div>
       </div>
 
-      <!-- Animated Proof Without Words + Step-by-Step Algebraic Proof -->
+      <!-- Two-Square Animated Proof + Step-by-Step Algebraic Proof -->
       <div class="proof-panel">
         <div class="grid-2" style="align-items:center;">
           <div>
-            <span class="badge" style="background: var(--secondary);">Visual & Algebraic Proof</span>
-            <h3>Animated Proof Without Words</h3>
-            <p style="font-size:0.93rem;">Four identical right triangles sit inside a square of side <strong>(a + b)</strong>. Click <strong>Start Proof</strong> to slide them into the corners and reveal the tilted square of area <strong>c²</strong>.</p>
+            <span class="badge" style="background: var(--secondary);">Two-Square Rearrangement</span>
+            <h3>Animated Proof of the Pythagorean Theorem</h3>
+            <p style="font-size:0.93rem;">
+              Both layouts use the same outer square <strong>(a + b)²</strong> and <strong>4 identical right triangles</strong>.
+              Switch between them to compare <strong>a² + b²</strong> and <strong>c²</strong>.
+            </p>
 
             <div class="btn-row">
-              <button class="btn-sm" onclick="startProofAnimation()">▶ Start Proof</button>
-              <button class="btn-ghost" onclick="resetProofAnimation()">↺ Reset</button>
+              <button class="btn-sm" onclick="setProofMode('ab')">Show a² + b²</button>
+              <button class="btn-sm" style="background: var(--accent); color: #0f172a;" onclick="setProofMode('c')">Show c²</button>
+              <button class="btn-ghost" onclick="toggleProofMode()">⇄ Switch View</button>
             </div>
 
             <p id="proofCaption" style="margin-top:10px; font-size:0.9rem; font-weight:600; color:var(--primary-dark);">
-              Click "Start Proof" to slide the 4 triangles into the corners and reveal c².
+              Left view: 4 triangles form two rectangles, leaving areas a² and b².
             </p>
 
             <ul class="step-list" id="proofSteps">
-              <li class="step-item"><strong>1. Outer square area:</strong> (a + b)² = a² + 2ab + b²</li>
-              <li class="step-item"><strong>2. Four right triangles:</strong> 4 × (½ab) = 2ab</li>
-              <li class="step-item"><strong>3. Subtract triangles:</strong> c² = (a + b)² − 4(½ab) = a² + 2ab + b² − 2ab</li>
-              <li class="step-item final-answer"><strong>4. Conclusion:</strong> c² = a² + b²</li>
+              <li class="step-item"><strong>1. Total outer area:</strong> (a + b)² = a² + 2ab + b²</li>
+              <li class="step-item"><strong>2. Area of 4 triangles:</strong> 4 × (½ab) = 2ab</li>
+              <li class="step-item"><strong>3. Compare remaining areas:</strong> a² + b² = (a + b)² − 2ab = c²</li>
+              <li class="step-item final-answer"><strong>4. Result:</strong> a² + b² = c²</li>
             </ul>
 
             <div class="btn-row">
@@ -710,26 +732,41 @@
             </div>
           </div>
 
-          <div class="svg-stage" style="min-height:250px;">
-            <svg id="proofSvg" width="240" height="240" viewBox="0 0 240 240">
-              <rect x="30" y="30" width="180" height="180" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
-              <polygon id="proofInnerSquare" class="proof-inner-sq"
-                       points="90,30 210,90 150,210 30,150"
-                       fill="rgba(245, 158, 11, 0.35)" stroke="#d97706" stroke-width="2.5"/>
-              <text id="proofAreaLabel" class="proof-inner-sq" x="120" y="126" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e">c²</text>
+          <div class="svg-stage" style="min-height:280px;">
+            <svg id="proofSvg" width="260" height="260" viewBox="0 0 260 260">
+              <rect x="30" y="30" width="180" height="180" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
 
-              <g id="tri1" class="proof-tri">
-                <polygon points="30,30 90,30 30,150" fill="rgba(37, 99, 235, 0.75)" stroke="#1e3a8a" stroke-width="1.5"/>
+              <g id="layerAB" style="transition: opacity 0.45s ease;">
+                <rect x="30" y="30" width="126" height="126" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="93" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">b²</text>
+
+                <rect x="156" y="156" width="54" height="54" fill="rgba(16, 185, 129, 0.18)" stroke="#059669" stroke-width="1.5"/>
+                <text x="183" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">a²</text>
               </g>
-              <g id="tri2" class="proof-tri">
-                <polygon points="90,30 210,30 210,90" fill="rgba(16, 185, 129, 0.75)" stroke="#065f46" stroke-width="1.5"/>
+
+              <g id="layerC" style="opacity: 0; transition: opacity 0.45s ease 0.25s;">
+                <polygon points="84,30 210,84 156,210 30,156"
+                         fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="2.5"/>
+                <text x="120" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#b45309">c²</text>
               </g>
-              <g id="tri3" class="proof-tri">
-                <polygon points="210,90 210,210 150,210" fill="rgba(37, 99, 235, 0.75)" stroke="#1e3a8a" stroke-width="1.5"/>
-              </g>
-              <g id="tri4" class="proof-tri">
-                <polygon points="150,210 30,210 30,150" fill="rgba(16, 185, 129, 0.75)" stroke="#065f46" stroke-width="1.5"/>
-              </g>
+
+              <polygon id="pTri1" points="156,30 210,30 210,156"
+                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
+                       style="transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
+              <polygon id="pTri2" points="30,156 156,156 156,210"
+                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
+                       style="transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
+              <polygon id="pTri3" points="156,30 210,30 210,156"
+                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
+                       style="opacity:0; transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
+              <polygon id="pTri4" points="30,156 156,156 156,210"
+                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
+                       style="opacity:0; transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
+
+              <text x="93" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">b</text>
+              <text x="183" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">a</text>
+              <text x="18" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">b</text>
+              <text x="18" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">a</text>
             </svg>
           </div>
         </div>
@@ -806,51 +843,44 @@
       </div>
     </section>
 
-    <!-- PAGE 6: Diagonal Fit Checker (Different from Page 3) -->
+    <!-- PAGE 6: Spot the Mistake -->
     <section class="page" data-page="6">
-      <h2>5. Diagonal Fit Checker</h2>
-      <p>Will a TV, frame, or board fit through a doorway or opening? Enter width and height to calculate the diagonal using <strong>d = √(w² + h²)</strong>.</p>
+      <h2>5. Spot the Mistake</h2>
+      <p>Each card shows a student's attempt using the Pythagorean Theorem. Click the step where the mistake happens—great for quick class discussion.</p>
 
-      <div class="grid-2">
+      <div class="grid-2" id="mistakeCards">
         <div class="card">
-          <h3>Quick Presets</h3>
-          <div class="preset-row">
-            <button class="preset-btn" onclick="setDiagPreset(80, 60, 110)">40" TV vs 110 cm gap</button>
-            <button class="preset-btn" onclick="setDiagPreset(120, 70, 130)">55" Frame vs 130 cm gap</button>
-            <button class="preset-btn" onclick="setDiagPreset(90, 90, 120)">Square Board vs 120 cm</button>
+          <span class="badge" style="background: var(--secondary);">Case 1 • Legs 6 and 8</span>
+          <p style="font-size:0.92rem; color:var(--muted);">Find the hypotenuse <em>c</em>.</p>
+          <div class="mistake-steps" data-case="0">
+            <button class="mistake-step" onclick="checkMistake(0, 1)">1. Formula: c² = a² + b²</button>
+            <button class="mistake-step" onclick="checkMistake(0, 2)">2. Substitute: c² = 6² + 8² = 36 + 64 = 100</button>
+            <button class="mistake-step" onclick="checkMistake(0, 3)">3. Answer: c = 100 ÷ 2 = 50</button>
           </div>
-
-          <div class="slider-group">
-            <label for="diagW"><span>Width w (cm):</span></label>
-            <input type="number" id="diagW" value="80" min="10" max="300"
-                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
-          </div>
-
-          <div class="slider-group">
-            <label for="diagH"><span>Height h (cm):</span></label>
-            <input type="number" id="diagH" value="60" min="10" max="300"
-                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
-          </div>
-
-          <div class="slider-group">
-            <label for="diagLimit"><span>Available opening / space (cm):</span></label>
-            <input type="number" id="diagLimit" value="110" min="10" max="400"
-                   style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
-          </div>
-
-          <button class="btn-sm" onclick="checkDiagonalFit()">Calculate & Check</button>
+          <div class="mistake-feedback" id="mistakeFb0"></div>
         </div>
 
-        <div class="stats-card">
-          <h3>Result</h3>
-          <div class="stat-line"><span>Formula:</span><strong>√(w² + h²)</strong></div>
-          <div class="stat-line"><span>Diagonal length:</span><strong id="diagValue">100.0 cm</strong></div>
-          <div class="stat-line"><span>Approx. in inches:</span><strong id="diagInch">39.4 in</strong></div>
-          <div id="diagVerdict"
-               style="margin-top:12px; padding:12px; border-radius:10px; font-weight:700; background:#d1fae5; color:#065f46;">
-            Fits! 100.0 cm ≤ 110 cm.
+        <div class="card">
+          <span class="badge" style="background: var(--secondary);">Case 2 • c = 13, a = 5</span>
+          <p style="font-size:0.92rem; color:var(--muted);">Find the missing leg <em>b</em>.</p>
+          <div class="mistake-steps" data-case="1">
+            <button class="mistake-step" onclick="checkMistake(1, 1)">1. Formula: b² = c² − a²</button>
+            <button class="mistake-step" onclick="checkMistake(1, 2)">2. Substitute: b² = 13² + 5² = 169 + 25 = 194</button>
+            <button class="mistake-step" onclick="checkMistake(1, 3)">3. Answer: b = √194 ≈ 13.9</button>
           </div>
+          <div class="mistake-feedback" id="mistakeFb1"></div>
         </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <span class="badge" style="background: var(--secondary);">Case 3 • Ladder Problem (c = 10, b = 6)</span>
+        <p style="font-size:0.92rem; color:var(--muted);">Find the height <em>h</em> on the wall.</p>
+        <div class="mistake-steps" data-case="2">
+          <button class="mistake-step" onclick="checkMistake(2, 1)">1. Subtract squares: h² = 10² − 6² = 100 − 36 = 64</button>
+          <button class="mistake-step" onclick="checkMistake(2, 2)">2. Take square root: h = √64 = 8</button>
+          <button class="mistake-step" onclick="checkMistake(2, 3)">3. Final check: 8² + 6² = 64 + 36 = 100 (No mistake!)</button>
+        </div>
+        <div class="mistake-feedback" id="mistakeFb2"></div>
       </div>
     </section>
 
@@ -870,7 +900,7 @@
         <div id="challengeStatus" style="font-weight:600; min-height:24px; margin-top:8px;"></div>
         <div id="challengeBadge"></div>
         <div class="btn-row" style="justify-content:center; margin-top:14px;">
-          <button class="btn-primary" id="startChallengeBtn" onclick="startSpeedChallenge()">Start 60s Challenge</button>
+          <button class="btn-sm" id="startChallengeBtn" onclick="startSpeedChallenge()">Start 60s Challenge</button>
         </div>
       </div>
 
@@ -878,7 +908,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, proof animation, diagonal checker, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, two-square proof animation, error-analysis cards, and speed game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -995,30 +1025,55 @@
     sliderB.addEventListener('input', updateSimulator);
     updateSimulator();
 
-    // Animated Proof Without Words
-    function startProofAnimation() {
-      document.getElementById('tri1').style.transform = 'translate(0px, 0px) scale(1)';
-      document.getElementById('tri2').style.transform = 'translate(0px, 0px) scale(1)';
-      document.getElementById('tri3').style.transform = 'translate(0px, 0px) scale(1)';
-      document.getElementById('tri4').style.transform = 'translate(0px, 0px) scale(1)';
-      document.getElementById('proofInnerSquare').classList.add('visible');
-      document.getElementById('proofAreaLabel').classList.add('visible');
-      document.getElementById('proofCaption').textContent =
-        'Proof complete: (a + b)² − 4(½ab) = a² + 2ab + b² − 2ab = a² + b² = c².';
-      revealAllSteps('proof', 4);
+    // Two-Square Animated Proof (Page 3)
+    let proofMode = 'ab';
+
+    function setProofMode(mode) {
+      proofMode = mode;
+      const layerAB = document.getElementById('layerAB');
+      const layerC = document.getElementById('layerC');
+      const tri1 = document.getElementById('pTri1');
+      const tri2 = document.getElementById('pTri2');
+      const tri3 = document.getElementById('pTri3');
+      const tri4 = document.getElementById('pTri4');
+      const caption = document.getElementById('proofCaption');
+
+      if (mode === 'ab') {
+        layerAB.style.opacity = '1';
+        layerAB.style.transitionDelay = '0.35s';
+        layerC.style.opacity = '0';
+        layerC.style.transitionDelay = '0s';
+
+        tri1.setAttribute('points', '156,30 210,30 210,156');
+        tri2.setAttribute('points', '30,156 156,156 156,210');
+        tri3.setAttribute('points', '156,30 210,30 210,156');
+        tri4.setAttribute('points', '30,156 156,156 156,210');
+        tri3.style.opacity = '0';
+        tri4.style.opacity = '0';
+
+        caption.textContent = 'Left view: 4 triangles form two rectangles, leaving areas a² and b².';
+      } else {
+        layerAB.style.opacity = '0';
+        layerAB.style.transitionDelay = '0s';
+        layerC.style.opacity = '1';
+        layerC.style.transitionDelay = '0.35s';
+
+        tri1.setAttribute('points', '30,30 84,30 30,156');
+        tri2.setAttribute('points', '84,30 210,30 210,84');
+        tri3.setAttribute('points', '210,84 210,210 156,210');
+        tri4.setAttribute('points', '156,210 30,210 30,156');
+        tri3.style.opacity = '1';
+        tri4.style.opacity = '1';
+
+        caption.textContent = 'Right view: 4 triangles move to the corners, leaving the central square c².';
+      }
     }
 
-    function resetProofAnimation() {
-      document.getElementById('tri1').style.transform = 'translate(42px, 32px) scale(0.82)';
-      document.getElementById('tri2').style.transform = 'translate(-32px, 42px) scale(0.82)';
-      document.getElementById('tri3').style.transform = 'translate(-42px, -32px) scale(0.82)';
-      document.getElementById('tri4').style.transform = 'translate(32px, -42px) scale(0.82)';
-      document.getElementById('proofInnerSquare').classList.remove('visible');
-      document.getElementById('proofAreaLabel').classList.remove('visible');
-      document.getElementById('proofCaption').textContent =
-        'Click "Start Proof" to slide the 4 triangles into the corners and reveal c².';
+    function toggleProofMode() {
+      setProofMode(proofMode === 'ab' ? 'c' : 'ab');
     }
-    resetProofAnimation();
+
+    setProofMode('ab');
 
     // 3. Progressive Step Reveal (Proof, Pages 4 & 5)
     const stepState = { proof: 0, ex1: 0, ex2: 0, ex3: 0 };
@@ -1084,37 +1139,48 @@
     }
     updateTrainerDisplay();
 
-    // 5. Diagonal Fit Checker (Page 6)
-    function setDiagPreset(w, h, limit) {
-      document.getElementById('diagW').value = w;
-      document.getElementById('diagH').value = h;
-      document.getElementById('diagLimit').value = limit;
-      checkDiagonalFit();
-    }
+    // 5. Spot the Mistake (Page 6)
+    const mistakeCases = [
+      {
+        wrongStep: 3,
+        explain: "Step 3 is wrong: to undo c² = 100, we take the square root (√100 = 10), not divide by 2."
+      },
+      {
+        wrongStep: 2,
+        explain: "Step 2 is wrong: when finding a leg, we subtract (13² − 5² = 144), so b = √144 = 12."
+      },
+      {
+        wrongStep: 3,
+        explain: "Nice catch! There is no math mistake here—all steps are correct and h = 8 m."
+      }
+    ];
 
-    function checkDiagonalFit() {
-      const w = Math.max(1, Number(document.getElementById('diagW').value) || 0);
-      const h = Math.max(1, Number(document.getElementById('diagH').value) || 0);
-      const limit = Math.max(1, Number(document.getElementById('diagLimit').value) || 0);
+    function checkMistake(caseIdx, stepNum) {
+      const data = mistakeCases[caseIdx];
+      const container = document.querySelector(`.mistake-steps[data-case="${caseIdx}"]`);
+      const buttons = container.querySelectorAll('.mistake-step');
+      const fb = document.getElementById(`mistakeFb${caseIdx}`);
 
-      const d = Math.hypot(w, h);
-      const inches = d / 2.54;
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove('wrong', 'right-spot');
+        if (idx + 1 === data.wrongStep) {
+          btn.classList.add('right-spot');
+        } else if (idx + 1 === stepNum) {
+          btn.classList.add('wrong');
+        }
+      });
 
-      document.getElementById('diagValue').textContent = `${d.toFixed(1)} cm`;
-      document.getElementById('diagInch').textContent = `${inches.toFixed(1)} in`;
-
-      const verdict = document.getElementById('diagVerdict');
-      if (d <= limit) {
-        verdict.style.background = '#d1fae5';
-        verdict.style.color = '#065f46';
-        verdict.textContent = `Fits! ${d.toFixed(1)} cm ≤ ${limit} cm.`;
+      fb.style.display = 'block';
+      if (stepNum === data.wrongStep) {
+        fb.style.background = '#d1fae5';
+        fb.style.color = '#065f46';
+        fb.textContent = `✓ Spot on! ${data.explain}`;
       } else {
-        verdict.style.background = '#fee2e2';
-        verdict.style.color = '#991b1b';
-        verdict.textContent = `Too wide: ${d.toFixed(1)} cm > ${limit} cm.`;
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#991b1b';
+        fb.textContent = `Not that step. ${data.explain}`;
       }
     }
-    checkDiagonalFit();
 
     // 6. 60-Second Speed Challenge (Page 7)
     let timerInterval = null;
