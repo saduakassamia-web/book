@@ -599,7 +599,7 @@
         <h3>🗺️ Inside This E-book:</h3>
         <ul style="padding-left: 18px; margin-bottom: 0;">
           <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
-          <li><strong>Visual Proof:</strong> Switch between a² + b² and c² with an algebraic step-by-step proof.</li>
+          <li><strong>Morph Proof:</strong> Slide between a² + b² and c² with a complete 6-step algebraic proof.</li>
           <li><strong>Error Analysis & Practice:</strong> Spot common mistakes and solve step-by-step problems.</li>
           <li><strong>Speed Challenge:</strong> Test how fast you can solve right-triangle puzzles.</li>
         </ul>
@@ -658,10 +658,10 @@
       </div>
     </section>
 
-    <!-- PAGE 3: Interactive Lab + Two-Square Animated Proof -->
+    <!-- PAGE 3: Interactive Lab + Morph Proof -->
     <section class="page" data-page="3">
-      <h2>2. Interactive Lab & Animated Proof</h2>
-      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then switch layouts in the proof below.</p>
+      <h2>2. Interactive Lab & Morph Proof</h2>
+      <p>Adjust the legs to compare squares and find <strong>Pythagorean triples</strong>, then drag the morph slider below to prove <strong>a² + b² = c²</strong>.</p>
 
       <div class="sim-layout">
         <div class="svg-stage">
@@ -697,38 +697,48 @@
         </div>
       </div>
 
-      <!-- Two-Square Animated Proof + Step-by-Step Algebraic Proof -->
+      <!-- Two-Square Morph Proof + Complete 6-Step Proof -->
       <div class="proof-panel">
         <div class="grid-2" style="align-items:center;">
           <div>
-            <span class="badge" style="background: var(--secondary);">Two-Square Rearrangement</span>
-            <h3>Animated Proof of the Pythagorean Theorem</h3>
+            <span class="badge" style="background: var(--secondary);">Interactive Morph Proof</span>
+            <h3>Slide to Prove: a² + b² = c²</h3>
             <p style="font-size:0.93rem;">
-              Both layouts use the same outer square <strong>(a + b)²</strong> and <strong>4 identical right triangles</strong>.
-              Switch between them to compare <strong>a² + b²</strong> and <strong>c²</strong>.
+              Drag the slider from <strong>0%</strong> to <strong>100%</strong> to smoothly move the
+              <strong>4 identical right triangles</strong> inside the same outer square of side <strong>(a + b)</strong>.
             </p>
 
+            <div class="slider-group" style="margin-top:12px;">
+              <label for="proofMorph">
+                <span>Layout Morph (a² + b² → c²):</span>
+                <span id="morphPercent" style="color: var(--primary-dark);">0%</span>
+              </label>
+              <input type="range" id="proofMorph" min="0" max="100" step="1" value="0" />
+            </div>
+
             <div class="btn-row">
-              <button class="btn-sm" onclick="setProofMode('ab')">Show a² + b²</button>
-              <button class="btn-sm" style="background: var(--accent); color: #0f172a;" onclick="setProofMode('c')">Show c²</button>
-              <button class="btn-ghost" onclick="toggleProofMode()">⇄ Switch View</button>
+              <button class="btn-sm" onclick="animateMorph(0)">◀ 0% (a² + b²)</button>
+              <button class="btn-sm" style="background: var(--accent); color: #0f172a;" onclick="animateMorph(100)">100% (c²) ▶</button>
             </div>
 
             <p id="proofCaption" style="margin-top:10px; font-size:0.9rem; font-weight:600; color:var(--primary-dark);">
-              Left view: 4 triangles form two rectangles, leaving areas a² and b².
+              0%: The 4 triangles form two rectangles, leaving areas a² and b².
             </p>
 
+            <h4 style="margin-top:14px; font-size:0.95rem; color:var(--secondary);">Complete Step-by-Step Algebraic Proof:</h4>
             <ul class="step-list" id="proofSteps">
-              <li class="step-item"><strong>1. Total outer area:</strong> (a + b)² = a² + 2ab + b²</li>
-              <li class="step-item"><strong>2. Area of 4 triangles:</strong> 4 × (½ab) = 2ab</li>
-              <li class="step-item"><strong>3. Compare remaining areas:</strong> a² + b² = (a + b)² − 2ab = c²</li>
-              <li class="step-item final-answer"><strong>4. Result:</strong> a² + b² = c²</li>
+              <li class="step-item"><strong>Step 1 (Outer square):</strong> Both layouts sit inside the exact same square of side (a + b), so total area is <strong>(a + b)²</strong>.</li>
+              <li class="step-item"><strong>Step 2 (Expand):</strong> Using the square of a sum: (a + b)² = <strong>a² + 2ab + b²</strong>.</li>
+              <li class="step-item"><strong>Step 3 (4 triangles):</strong> Each right triangle has legs a and b, so 4 triangles have total area: 4 × (½ab) = <strong>2ab</strong>.</li>
+              <li class="step-item"><strong>Step 4 (Left layout, 0%):</strong> Remove the 4 triangles → remaining area is (a² + 2ab + b²) − 2ab = <strong>a² + b²</strong>.</li>
+              <li class="step-item"><strong>Step 5 (Right layout, 100%):</strong> Same 4 triangles move to the corners → remaining tilted square has side c, so its area is <strong>c²</strong>.</li>
+              <li class="step-item final-answer"><strong>Step 6 (Conclusion):</strong> Since both remaining areas come from the same outer square minus the same 4 triangles: <strong>a² + b² = c²</strong>!</li>
             </ul>
 
             <div class="btn-row">
-              <button class="btn-sm" id="proofNextBtn" onclick="revealNextStep('proof', 4)">Next Proof Step</button>
-              <button class="btn-ghost" onclick="revealAllSteps('proof', 4)">Show All Steps</button>
-              <button class="btn-ghost" onclick="resetSteps('proof', 4)">Hide Steps</button>
+              <button class="btn-sm" id="proofNextBtn" onclick="revealNextStep('proof', 6)">Next Proof Step</button>
+              <button class="btn-ghost" onclick="revealAllSteps('proof', 6)">Show All 6 Steps</button>
+              <button class="btn-ghost" onclick="resetSteps('proof', 6)">Hide Steps</button>
             </div>
           </div>
 
@@ -736,32 +746,23 @@
             <svg id="proofSvg" width="260" height="260" viewBox="0 0 260 260">
               <rect x="30" y="30" width="180" height="180" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
 
-              <g id="layerAB" style="transition: opacity 0.45s ease;">
+              <g id="layerAB">
                 <rect x="30" y="30" width="126" height="126" fill="rgba(37, 99, 235, 0.16)" stroke="#2563eb" stroke-width="1.5"/>
                 <text x="93" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">b²</text>
-
                 <rect x="156" y="156" width="54" height="54" fill="rgba(16, 185, 129, 0.18)" stroke="#059669" stroke-width="1.5"/>
                 <text x="183" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#047857">a²</text>
               </g>
 
-              <g id="layerC" style="opacity: 0; transition: opacity 0.45s ease 0.25s;">
+              <g id="layerC" style="opacity: 0;">
                 <polygon points="84,30 210,84 156,210 30,156"
                          fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="2.5"/>
                 <text x="120" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#b45309">c²</text>
               </g>
 
-              <polygon id="pTri1" points="156,30 210,30 210,156"
-                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
-                       style="transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
-              <polygon id="pTri2" points="30,156 156,156 156,210"
-                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
-                       style="transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
-              <polygon id="pTri3" points="156,30 210,30 210,156"
-                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
-                       style="opacity:0; transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
-              <polygon id="pTri4" points="30,156 156,156 156,210"
-                       fill="rgba(15, 23, 42, 0.12)" stroke="#0f172a" stroke-width="2"
-                       style="opacity:0; transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);"/>
+              <polygon id="pTri1" fill="rgba(37, 99, 235, 0.32)" stroke="#1e3a8a" stroke-width="1.8"/>
+              <polygon id="pTri2" fill="rgba(16, 185, 129, 0.32)" stroke="#065f46" stroke-width="1.8"/>
+              <polygon id="pTri3" fill="rgba(37, 99, 235, 0.32)" stroke="#1e3a8a" stroke-width="1.8"/>
+              <polygon id="pTri4" fill="rgba(16, 185, 129, 0.32)" stroke="#065f46" stroke-width="1.8"/>
 
               <text x="93" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">b</text>
               <text x="183" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">a</text>
@@ -908,7 +909,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, two-square proof animation, error-analysis cards, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, morph proof animation, error-analysis cards, and speed game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -1025,57 +1026,76 @@
     sliderB.addEventListener('input', updateSimulator);
     updateSimulator();
 
-    // Two-Square Animated Proof (Page 3)
-    let proofMode = 'ab';
+    // Morph Proof Slider (0% -> 100%)
+    const proofMorph = document.getElementById('proofMorph');
+    const morphPercent = document.getElementById('morphPercent');
 
-    function setProofMode(mode) {
-      proofMode = mode;
-      const layerAB = document.getElementById('layerAB');
-      const layerC = document.getElementById('layerC');
-      const tri1 = document.getElementById('pTri1');
-      const tri2 = document.getElementById('pTri2');
-      const tri3 = document.getElementById('pTri3');
-      const tri4 = document.getElementById('pTri4');
+    const triStart = [
+      [[156, 30], [210, 30], [210, 156]],
+      [[156, 30], [156, 156], [210, 156]],
+      [[30, 156], [156, 156], [156, 210]],
+      [[30, 156], [30, 210], [156, 210]]
+    ];
+
+    const triEnd = [
+      [[30, 30], [84, 30], [30, 156]],
+      [[84, 30], [210, 30], [210, 84]],
+      [[210, 84], [210, 210], [156, 210]],
+      [[156, 210], [30, 210], [30, 156]]
+    ];
+
+    function lerpPoints(pA, pB, t) {
+      return pA.map((pt, i) => {
+        const x = pt[0] + (pB[i][0] - pt[0]) * t;
+        const y = pt[1] + (pB[i][1] - pt[1]) * t;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+    }
+
+    function updateProofMorph(val) {
+      const t = val / 100;
+      morphPercent.textContent = `${Math.round(val)}%`;
+
+      document.getElementById('pTri1').setAttribute('points', lerpPoints(triStart[0], triEnd[0], t));
+      document.getElementById('pTri2').setAttribute('points', lerpPoints(triStart[1], triEnd[1], t));
+      document.getElementById('pTri3').setAttribute('points', lerpPoints(triStart[2], triEnd[2], t));
+      document.getElementById('pTri4').setAttribute('points', lerpPoints(triStart[3], triEnd[3], t));
+
+      document.getElementById('layerAB').style.opacity = Math.max(0, 1 - t * 1.4).toFixed(2);
+      document.getElementById('layerC').style.opacity = Math.max(0, (t - 0.3) * 1.4).toFixed(2);
+
       const caption = document.getElementById('proofCaption');
-
-      if (mode === 'ab') {
-        layerAB.style.opacity = '1';
-        layerAB.style.transitionDelay = '0.35s';
-        layerC.style.opacity = '0';
-        layerC.style.transitionDelay = '0s';
-
-        tri1.setAttribute('points', '156,30 210,30 210,156');
-        tri2.setAttribute('points', '30,156 156,156 156,210');
-        tri3.setAttribute('points', '156,30 210,30 210,156');
-        tri4.setAttribute('points', '30,156 156,156 156,210');
-        tri3.style.opacity = '0';
-        tri4.style.opacity = '0';
-
-        caption.textContent = 'Left view: 4 triangles form two rectangles, leaving areas a² and b².';
+      if (val < 15) {
+        caption.textContent = '0%: The 4 triangles form two rectangles, leaving areas a² and b².';
+      } else if (val > 85) {
+        caption.textContent = '100%: The same 4 triangles sit in the corners, leaving the central square c².';
       } else {
-        layerAB.style.opacity = '0';
-        layerAB.style.transitionDelay = '0s';
-        layerC.style.opacity = '1';
-        layerC.style.transitionDelay = '0.35s';
-
-        tri1.setAttribute('points', '30,30 84,30 30,156');
-        tri2.setAttribute('points', '84,30 210,30 210,84');
-        tri3.setAttribute('points', '210,84 210,210 156,210');
-        tri4.setAttribute('points', '156,210 30,210 30,156');
-        tri3.style.opacity = '1';
-        tri4.style.opacity = '1';
-
-        caption.textContent = 'Right view: 4 triangles move to the corners, leaving the central square c².';
+        caption.textContent = 'Moving... Notice the outer square and all 4 triangles keep the exact same area!';
       }
     }
 
-    function toggleProofMode() {
-      setProofMode(proofMode === 'ab' ? 'c' : 'ab');
+    function animateMorph(target) {
+      const start = Number(proofMorph.value);
+      const duration = 650;
+      const startTime = performance.now();
+
+      function frame(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = progress < 0.5
+          ? 2 * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        const current = start + (target - start) * eased;
+        proofMorph.value = current;
+        updateProofMorph(current);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
     }
 
-    setProofMode('ab');
+    proofMorph.addEventListener('input', (e) => updateProofMorph(Number(e.target.value)));
+    updateProofMorph(0);
 
-    // 3. Progressive Step Reveal (Proof, Pages 4 & 5)
+    // 3. Progressive Step Reveal (Proof: 6 steps, Examples: 3 steps)
     const stepState = { proof: 0, ex1: 0, ex2: 0, ex3: 0 };
 
     function renderSteps(key, total) {
