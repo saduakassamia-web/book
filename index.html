@@ -613,7 +613,7 @@
           <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
           <li><strong>Morph Proof:</strong> Slide between a² + b² and c² with a complete 6-step algebraic proof.</li>
           <li><strong>Error Analysis & Practice:</strong> Spot common mistakes and solve step-by-step problems.</li>
-          <li><strong>Blitz Challenge:</strong> Beat the clock with 3 lives, mixed questions, and a 50/50 streak bonus.</li>
+          <li><strong>5-Q Blitz Challenge:</strong> 5 graded questions in 60 seconds with 3 lives and a 50/50 streak bonus.</li>
         </ul>
       </div>
 
@@ -897,24 +897,25 @@
       </div>
     </section>
 
-    <!-- PAGE 7: 60-Second Blitz Challenge & Sources -->
+    <!-- PAGE 7: 60-Second 5-Q Blitz Challenge & Sources -->
     <section class="page" data-page="7">
       <h2>6. 60-Second Blitz Challenge & Sources</h2>
 
       <div class="challenge-hud">
         <div><strong>⏱ Time:</strong> <span class="hud-pill" id="timerDisplay">60s</span></div>
+        <div><strong>📋 Q:</strong> <span class="hud-pill" id="qProgressDisplay">0 / 5</span></div>
         <div><strong>♥ Lives:</strong> <span class="hud-pill" id="livesDisplay">♥♥♥</span></div>
         <div><strong>⭐ Score:</strong> <span class="hud-pill" id="scoreDisplay">0</span></div>
         <div><strong>🔥 Streak:</strong> <span class="hud-pill" id="streakDisplay">0</span></div>
       </div>
 
       <div class="challenge-card">
-        <div class="challenge-q" id="challengeQuestion">Ready to beat the clock? (3 lives • Mixed questions • 50/50 at 3 streak)</div>
+        <div class="challenge-q" id="challengeQuestion">5 questions in 60 seconds — from easy to medium. Ready?</div>
         <div class="options-grid" id="challengeOptions"></div>
         <div id="challengeStatus" style="font-weight:600; min-height:24px; margin-top:8px;"></div>
         <div id="challengeBadge"></div>
         <div class="btn-row" style="justify-content:center; margin-top:14px;">
-          <button class="btn-sm" id="startChallengeBtn" onclick="startSpeedChallenge()">Start Blitz Challenge</button>
+          <button class="btn-sm" id="startChallengeBtn" onclick="startSpeedChallenge()">Start 5-Q Blitz</button>
           <button class="btn-ghost" id="fiftyBtn" onclick="useFiftyFifty()" disabled>✂ 50/50 Bonus (Streak 3+)</button>
         </div>
       </div>
@@ -923,7 +924,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, morph proof animation, error-analysis cards, and blitz game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, morph proof animation, error-analysis cards, and 5-Q blitz game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -958,6 +959,9 @@
 
     function goToPage(pageNum) {
       if (pageNum < 1 || pageNum > totalPages) return;
+      if (pageNum !== 7 && typeof gameActive !== 'undefined' && gameActive) {
+        endBlitzGame('Paused');
+      }
       currentPage = pageNum;
       pages.forEach(p => p.classList.toggle('active', Number(p.dataset.page) === currentPage));
       document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx + 1 === currentPage));
@@ -1216,29 +1220,63 @@
       }
     }
 
-    // 6. 60-Second Blitz Challenge (Page 7)
+    // 6. 60-Second Blitz Challenge (Page 7: 5 graded questions in 60s)
     let timerInterval = null;
     let timeLeft = 60;
     let lives = 3;
     let score = 0;
     let streak = 0;
+    let qIndex = 0;
+    let roundQuestions = [];
     let currentBlitz = null;
     let gameActive = false;
     let fiftyUsedThisRound = false;
 
-    const blitzBank = [
-      { q: "Legs 3 and 4 → Hypotenuse c = ?", ans: "5", opts: ["5", "7", "6", "8"], tip: "√(3² + 4²) = 5" },
-      { q: "Hypotenuse 10, leg 6 → Other leg = ?", ans: "8", opts: ["8", "4", "16", "7"], tip: "√(10² − 6²) = 8" },
-      { q: "Is (5, 12, 13) a Pythagorean triple?", ans: "Yes", opts: ["Yes", "No", "Only c=12", "Maybe"], tip: "5² + 12² = 169 = 13²" },
-      { q: "Which side is ALWAYS the longest?", ans: "Hypotenuse", opts: ["Hypotenuse", "Leg a", "Leg b", "Base"], tip: "Opposite the 90° angle" },
-      { q: "If c² = 144, what is c?", ans: "12", opts: ["12", "72", "24", "14"], tip: "√144 = 12" },
-      { q: "Legs 8 and 15 → Hypotenuse c = ?", ans: "17", opts: ["17", "23", "19", "16"], tip: "√(8² + 15²) = 17" },
-      { q: "Is (4, 5, 7) a right triangle?", ans: "No", opts: ["No", "Yes", "Only 90°", "Equal"], tip: "4² + 5² = 41 ≠ 49" }
-    ];
+    const blitzPools = {
+      easyFormula: [
+        { q: "1/5 • What is the Pythagorean formula?", ans: "a² + b² = c²", opts: ["a² + b² = c²", "a + b = c", "2a + 2b = c", "a² − b² = c²"], tip: "Squares of legs equal square of hypotenuse." },
+        { q: "1/5 • Which side is the hypotenuse?", ans: "Opposite the 90° angle", opts: ["Opposite the 90° angle", "Shortest leg", "Bottom leg", "Any side"], tip: "Hypotenuse is always across from 90°." }
+      ],
+      easyTriple: [
+        { q: "2/5 • Legs 3 and 4 → Hypotenuse c = ?", ans: "5", opts: ["5", "6", "7", "12"], tip: "√(3² + 4²) = √25 = 5." },
+        { q: "2/5 • Legs 6 and 8 → Hypotenuse c = ?", ans: "10", opts: ["10", "12", "14", "48"], tip: "√(6² + 8²) = √100 = 10." }
+      ],
+      mediumLeg: [
+        { q: "3/5 • Hypotenuse 10, leg 6 → Other leg = ?", ans: "8", opts: ["8", "4", "12", "16"], tip: "√(10² − 6²) = √64 = 8." },
+        { q: "3/5 • Hypotenuse 13, leg 5 → Other leg = ?", ans: "12", opts: ["12", "8", "14", "18"], tip: "√(13² − 5²) = √144 = 12." }
+      ],
+      mediumCheck: [
+        { q: "4/5 • Is (5, 12, 13) a right triangle?", ans: "Yes", opts: ["Yes", "No", "Only if c = 5", "Cannot tell"], tip: "5² + 12² = 25 + 144 = 169 = 13²." },
+        { q: "4/5 • Is (4, 5, 7) a right triangle?", ans: "No", opts: ["No", "Yes", "Only if a = 7", "Cannot tell"], tip: "4² + 5² = 41 ≠ 49 (7²)." }
+      ],
+      mediumWord: [
+        { q: "5/5 • A 15 m ladder reaches 9 m up a wall. Base = ?", ans: "12 m", opts: ["12 m", "6 m", "18 m", "24 m"], tip: "√(15² − 9²) = √144 = 12 m." },
+        { q: "5/5 • Legs 8 m and 15 m → Diagonal = ?", ans: "17 m", opts: ["17 m", "19 m", "23 m", "13 m"], tip: "√(8² + 15²) = √289 = 17 m." }
+      ]
+    };
+
+    function pickOne(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function buildRoundQuestions() {
+      return [
+        pickOne(blitzPools.easyFormula),
+        pickOne(blitzPools.easyTriple),
+        pickOne(blitzPools.mediumLeg),
+        pickOne(blitzPools.mediumCheck),
+        pickOne(blitzPools.mediumWord)
+      ];
+    }
 
     function renderLives() {
       document.getElementById('livesDisplay').textContent =
         '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
+    }
+
+    function renderProgress() {
+      const shown = gameActive ? Math.min(qIndex + 1, 5) : qIndex;
+      document.getElementById('qProgressDisplay').textContent = `${shown} / 5`;
     }
 
     function updateFiftyButton() {
@@ -1246,9 +1284,15 @@
       btn.disabled = !(gameActive && streak >= 3 && !fiftyUsedThisRound);
     }
 
-    function nextSpeedQuestion() {
-      currentBlitz = blitzBank[Math.floor(Math.random() * blitzBank.length)];
+    function showCurrentBlitzQuestion() {
+      if (qIndex >= roundQuestions.length) {
+        endBlitzGame('All 5 done');
+        return;
+      }
+      currentBlitz = roundQuestions[qIndex];
+      renderProgress();
       document.getElementById('challengeQuestion').textContent = currentBlitz.q;
+
       const box = document.getElementById('challengeOptions');
       box.innerHTML = '';
       currentBlitz.opts.forEach(opt => {
@@ -1264,48 +1308,56 @@
     function useFiftyFifty() {
       if (!gameActive || streak < 3 || fiftyUsedThisRound || !currentBlitz) return;
       fiftyUsedThisRound = true;
-      const btns = Array.from(document.querySelectorAll('.opt-btn'));
-      const wrongBtns = btns.filter(b => b.textContent !== currentBlitz.ans);
+      const wrongBtns = Array.from(document.querySelectorAll('.opt-btn'))
+        .filter(b => b.textContent !== currentBlitz.ans);
       wrongBtns.slice(0, 2).forEach(b => b.classList.add('eliminated'));
       document.getElementById('challengeStatus').style.color = '#1d4ed8';
-      document.getElementById('challengeStatus').textContent = '✂ 50/50 used! Two wrong choices removed.';
+      document.getElementById('challengeStatus').textContent = '✂ 50/50 used! Two wrong options removed.';
       updateFiftyButton();
     }
 
     function endBlitzGame(reason) {
       clearInterval(timerInterval);
+      timerInterval = null;
       gameActive = false;
       updateFiftyButton();
-      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-      const rank = score >= 60 ? '🏆 Pythagoras Master' : score >= 30 ? '⭐ Geometry Explorer' : '📘 Warm-Up Complete';
+
+      document.getElementById('challengeOptions').innerHTML = '';
+      document.getElementById('challengeQuestion').textContent =
+        `Blitz finished (${reason}). Click "Start 5-Q Blitz" for a new set.`;
+
+      const rank = score >= 50 ? '🏆 Pythagoras Master' : score >= 30 ? '⭐ Geometry Explorer' : '📘 Warm-Up Complete';
       document.getElementById('challengeBadge').innerHTML =
-        `<span class="badge-award">${rank} • ${reason} • Score: ${score}</span>`;
+        `<span class="badge-award">${rank} • ${reason} • Score: ${score} • Time left: ${timeLeft}s</span>`;
     }
 
     function submitSpeedAnswer(val) {
-      if (!gameActive) return;
+      if (!gameActive || !currentBlitz) return;
       const status = document.getElementById('challengeStatus');
+
       if (val === currentBlitz.ans) {
         streak++;
         score += 10 + (streak - 1) * 2;
         status.style.color = '#065f46';
-        status.textContent = `✓ Correct! ${currentBlitz.tip} (Streak: ${streak})`;
-        document.getElementById('scoreDisplay').textContent = score;
-        document.getElementById('streakDisplay').textContent = streak;
-        nextSpeedQuestion();
+        status.textContent = `✓ Correct! ${currentBlitz.tip}`;
       } else {
         lives--;
         streak = 0;
         renderLives();
         status.style.color = '#991b1b';
-        status.textContent = `✕ Answer: ${currentBlitz.ans} (${currentBlitz.tip})`;
-        document.getElementById('streakDisplay').textContent = streak;
-        if (lives <= 0) {
-          endBlitzGame('Out of lives');
-        } else {
-          nextSpeedQuestion();
-        }
+        status.textContent = `✕ Answer: ${currentBlitz.ans} — ${currentBlitz.tip}`;
       }
+
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('streakDisplay').textContent = streak;
+
+      if (lives <= 0) {
+        endBlitzGame('Out of lives');
+        return;
+      }
+
+      qIndex++;
+      showCurrentBlitzQuestion();
     }
 
     function startSpeedChallenge() {
@@ -1314,21 +1366,26 @@
       lives = 3;
       score = 0;
       streak = 0;
+      qIndex = 0;
+      roundQuestions = buildRoundQuestions();
       gameActive = true;
       fiftyUsedThisRound = false;
+
       document.getElementById('timerDisplay').textContent = '60s';
       renderLives();
       document.getElementById('scoreDisplay').textContent = '0';
       document.getElementById('streakDisplay').textContent = '0';
       document.getElementById('challengeBadge').innerHTML = '';
       document.getElementById('challengeStatus').textContent = '';
-      document.getElementById('startChallengeBtn').textContent = 'Restart Blitz';
-      nextSpeedQuestion();
+      document.getElementById('startChallengeBtn').textContent = 'Restart 5-Q Blitz';
+
+      showCurrentBlitzQuestion();
 
       timerInterval = setInterval(() => {
         timeLeft--;
         document.getElementById('timerDisplay').textContent = `${timeLeft}s`;
         if (timeLeft <= 0) {
+          timeLeft = 0;
           endBlitzGame("Time's up");
         }
       }, 1000);
