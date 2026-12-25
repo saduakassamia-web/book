@@ -389,8 +389,13 @@
       cursor: pointer;
     }
 
-    .btn-ghost:hover {
+    .btn-ghost:hover:not(:disabled) {
       background: #cbd5e1;
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     /* Trainer */
@@ -471,7 +476,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: var(--secondary);
       color: #fff;
       padding: 14px 20px;
@@ -481,9 +486,10 @@
 
     .hud-pill {
       background: rgba(255, 255, 255, 0.16);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .challenge-card {
@@ -495,7 +501,7 @@
     }
 
     .challenge-q {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: var(--secondary);
       margin-bottom: 16px;
@@ -505,7 +511,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(140px, 1fr));
       gap: 12px;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto 14px;
     }
 
@@ -514,7 +520,7 @@
       border: 2px solid var(--border);
       padding: 12px;
       border-radius: 10px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -523,6 +529,12 @@
     .opt-btn:hover:not(:disabled) {
       border-color: var(--primary);
       background: #eff6ff;
+    }
+
+    .opt-btn.eliminated {
+      opacity: 0.25;
+      text-decoration: line-through;
+      pointer-events: none;
     }
 
     .badge-award {
@@ -601,7 +613,7 @@
           <li><strong>Interactive Lab:</strong> Build right triangles and discover Pythagorean triples.</li>
           <li><strong>Morph Proof:</strong> Slide between a² + b² and c² with a complete 6-step algebraic proof.</li>
           <li><strong>Error Analysis & Practice:</strong> Spot common mistakes and solve step-by-step problems.</li>
-          <li><strong>Speed Challenge:</strong> Test how fast you can solve right-triangle puzzles.</li>
+          <li><strong>Blitz Challenge:</strong> Beat the clock with 3 lives, mixed questions, and a 50/50 streak bonus.</li>
         </ul>
       </div>
 
@@ -885,23 +897,25 @@
       </div>
     </section>
 
-    <!-- PAGE 7: 60-Second Speed Challenge & Sources -->
+    <!-- PAGE 7: 60-Second Blitz Challenge & Sources -->
     <section class="page" data-page="7">
-      <h2>6. 60-Second Speed Challenge & Sources</h2>
+      <h2>6. 60-Second Blitz Challenge & Sources</h2>
 
       <div class="challenge-hud">
         <div><strong>⏱ Time:</strong> <span class="hud-pill" id="timerDisplay">60s</span></div>
+        <div><strong>♥ Lives:</strong> <span class="hud-pill" id="livesDisplay">♥♥♥</span></div>
         <div><strong>⭐ Score:</strong> <span class="hud-pill" id="scoreDisplay">0</span></div>
         <div><strong>🔥 Streak:</strong> <span class="hud-pill" id="streakDisplay">0</span></div>
       </div>
 
       <div class="challenge-card">
-        <div class="challenge-q" id="challengeQuestion">Ready to beat the clock?</div>
+        <div class="challenge-q" id="challengeQuestion">Ready to beat the clock? (3 lives • Mixed questions • 50/50 at 3 streak)</div>
         <div class="options-grid" id="challengeOptions"></div>
         <div id="challengeStatus" style="font-weight:600; min-height:24px; margin-top:8px;"></div>
         <div id="challengeBadge"></div>
         <div class="btn-row" style="justify-content:center; margin-top:14px;">
-          <button class="btn-sm" id="startChallengeBtn" onclick="startSpeedChallenge()">Start 60s Challenge</button>
+          <button class="btn-sm" id="startChallengeBtn" onclick="startSpeedChallenge()">Start Blitz Challenge</button>
+          <button class="btn-ghost" id="fiftyBtn" onclick="useFiftyFifty()" disabled>✂ 50/50 Bonus (Streak 3+)</button>
         </div>
       </div>
 
@@ -909,7 +923,7 @@
         <h3>📚 Sources & Links:</h3>
         <ul style="padding-left: 18px; margin-bottom:0;">
           <li>Standard Grade 8 Geometry curriculum materials on right triangles and the Pythagorean Theorem.</li>
-          <li>Interactive labs, morph proof animation, error-analysis cards, and speed game: Built with HTML5, SVG, and JavaScript.</li>
+          <li>Interactive labs, morph proof animation, error-analysis cards, and blitz game: Built with HTML5, SVG, and JavaScript.</li>
           <li>Group Video Lesson: <a href="https://youtu.be/Z17lHbFzEII" target="_blank">https://youtu.be/Z17lHbFzEII</a></li>
         </ul>
       </div>
@@ -1202,79 +1216,120 @@
       }
     }
 
-    // 6. 60-Second Speed Challenge (Page 7)
+    // 6. 60-Second Blitz Challenge (Page 7)
     let timerInterval = null;
     let timeLeft = 60;
+    let lives = 3;
     let score = 0;
     let streak = 0;
-    let currentAnswer = null;
+    let currentBlitz = null;
     let gameActive = false;
+    let fiftyUsedThisRound = false;
 
-    const speedBank = [
-      { q: "Legs 3 and 4 → Hypotenuse c = ?", ans: 5, opts: [5, 7, 6, 8] },
-      { q: "Legs 6 and 8 → Hypotenuse c = ?", ans: 10, opts: [10, 14, 12, 9] },
-      { q: "Legs 5 and 12 → Hypotenuse c = ?", ans: 13, opts: [13, 17, 15, 11] },
-      { q: "Hypotenuse 10, leg 6 → Other leg = ?", ans: 8, opts: [8, 4, 16, 7] },
-      { q: "Hypotenuse 13, leg 5 → Other leg = ?", ans: 12, opts: [12, 8, 18, 10] },
-      { q: "Legs 8 and 15 → Hypotenuse c = ?", ans: 17, opts: [17, 23, 19, 16] }
+    const blitzBank = [
+      { q: "Legs 3 and 4 → Hypotenuse c = ?", ans: "5", opts: ["5", "7", "6", "8"], tip: "√(3² + 4²) = 5" },
+      { q: "Hypotenuse 10, leg 6 → Other leg = ?", ans: "8", opts: ["8", "4", "16", "7"], tip: "√(10² − 6²) = 8" },
+      { q: "Is (5, 12, 13) a Pythagorean triple?", ans: "Yes", opts: ["Yes", "No", "Only c=12", "Maybe"], tip: "5² + 12² = 169 = 13²" },
+      { q: "Which side is ALWAYS the longest?", ans: "Hypotenuse", opts: ["Hypotenuse", "Leg a", "Leg b", "Base"], tip: "Opposite the 90° angle" },
+      { q: "If c² = 144, what is c?", ans: "12", opts: ["12", "72", "24", "14"], tip: "√144 = 12" },
+      { q: "Legs 8 and 15 → Hypotenuse c = ?", ans: "17", opts: ["17", "23", "19", "16"], tip: "√(8² + 15²) = 17" },
+      { q: "Is (4, 5, 7) a right triangle?", ans: "No", opts: ["No", "Yes", "Only 90°", "Equal"], tip: "4² + 5² = 41 ≠ 49" }
     ];
 
+    function renderLives() {
+      document.getElementById('livesDisplay').textContent =
+        '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
+    }
+
+    function updateFiftyButton() {
+      const btn = document.getElementById('fiftyBtn');
+      btn.disabled = !(gameActive && streak >= 3 && !fiftyUsedThisRound);
+    }
+
     function nextSpeedQuestion() {
-      const item = speedBank[Math.floor(Math.random() * speedBank.length)];
-      currentAnswer = item.ans;
-      document.getElementById('challengeQuestion').textContent = item.q;
+      currentBlitz = blitzBank[Math.floor(Math.random() * blitzBank.length)];
+      document.getElementById('challengeQuestion').textContent = currentBlitz.q;
       const box = document.getElementById('challengeOptions');
       box.innerHTML = '';
-      item.opts.forEach(opt => {
+      currentBlitz.opts.forEach(opt => {
         const btn = document.createElement('button');
         btn.className = 'opt-btn';
         btn.textContent = opt;
         btn.onclick = () => submitSpeedAnswer(opt);
         box.appendChild(btn);
       });
+      updateFiftyButton();
+    }
+
+    function useFiftyFifty() {
+      if (!gameActive || streak < 3 || fiftyUsedThisRound || !currentBlitz) return;
+      fiftyUsedThisRound = true;
+      const btns = Array.from(document.querySelectorAll('.opt-btn'));
+      const wrongBtns = btns.filter(b => b.textContent !== currentBlitz.ans);
+      wrongBtns.slice(0, 2).forEach(b => b.classList.add('eliminated'));
+      document.getElementById('challengeStatus').style.color = '#1d4ed8';
+      document.getElementById('challengeStatus').textContent = '✂ 50/50 used! Two wrong choices removed.';
+      updateFiftyButton();
+    }
+
+    function endBlitzGame(reason) {
+      clearInterval(timerInterval);
+      gameActive = false;
+      updateFiftyButton();
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+      const rank = score >= 60 ? '🏆 Pythagoras Master' : score >= 30 ? '⭐ Geometry Explorer' : '📘 Warm-Up Complete';
+      document.getElementById('challengeBadge').innerHTML =
+        `<span class="badge-award">${rank} • ${reason} • Score: ${score}</span>`;
     }
 
     function submitSpeedAnswer(val) {
       if (!gameActive) return;
       const status = document.getElementById('challengeStatus');
-      if (val === currentAnswer) {
+      if (val === currentBlitz.ans) {
         streak++;
         score += 10 + (streak - 1) * 2;
         status.style.color = '#065f46';
-        status.textContent = `✓ Correct! Streak: ${streak}`;
+        status.textContent = `✓ Correct! ${currentBlitz.tip} (Streak: ${streak})`;
+        document.getElementById('scoreDisplay').textContent = score;
+        document.getElementById('streakDisplay').textContent = streak;
+        nextSpeedQuestion();
       } else {
+        lives--;
         streak = 0;
+        renderLives();
         status.style.color = '#991b1b';
-        status.textContent = `✕ Answer was ${currentAnswer}`;
+        status.textContent = `✕ Answer: ${currentBlitz.ans} (${currentBlitz.tip})`;
+        document.getElementById('streakDisplay').textContent = streak;
+        if (lives <= 0) {
+          endBlitzGame('Out of lives');
+        } else {
+          nextSpeedQuestion();
+        }
       }
-      document.getElementById('scoreDisplay').textContent = score;
-      document.getElementById('streakDisplay').textContent = streak;
-      nextSpeedQuestion();
     }
 
     function startSpeedChallenge() {
       clearInterval(timerInterval);
       timeLeft = 60;
+      lives = 3;
       score = 0;
       streak = 0;
       gameActive = true;
+      fiftyUsedThisRound = false;
       document.getElementById('timerDisplay').textContent = '60s';
+      renderLives();
       document.getElementById('scoreDisplay').textContent = '0';
       document.getElementById('streakDisplay').textContent = '0';
       document.getElementById('challengeBadge').innerHTML = '';
       document.getElementById('challengeStatus').textContent = '';
-      document.getElementById('startChallengeBtn').textContent = 'Restart Challenge';
+      document.getElementById('startChallengeBtn').textContent = 'Restart Blitz';
       nextSpeedQuestion();
 
       timerInterval = setInterval(() => {
         timeLeft--;
         document.getElementById('timerDisplay').textContent = `${timeLeft}s`;
         if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          gameActive = false;
-          document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-          const rank = score >= 60 ? '🏆 Pythagoras Master' : score >= 30 ? '⭐ Geometry Explorer' : '📘 Warm-Up Complete';
-          document.getElementById('challengeBadge').innerHTML = `<span class="badge-award">${rank} • Final Score: ${score}</span>`;
+          endBlitzGame("Time's up");
         }
       }, 1000);
     }
